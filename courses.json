@@ -49,13 +49,19 @@
     {
       "id": "apworld",
       "name": "AP World History",
-      "description": "Lessons, flashcards, quizzes and practice tests, built from AMSCO.",
+      "description": "Lessons, flashcards, quizzes and practice tests, built from AMSCO and your class study guides.",
       "url": "https://dn4563.github.io/AP-World-History-Study-Kit/",
       "owner": "self",
       "accent": "#8E3B2F",
       "accentDark": "#E08A7B",
       "status": "active",
       "units": [
+        {
+          "label": "Unit 1",
+          "title": "The Global Tapestry",
+          "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u1",
+          "testDate": "2026-12-15"
+        },
         {
           "label": "Unit 2",
           "title": "Networks of Exchange",
