@@ -20,7 +20,10 @@ const server = createServer(async (req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 
 const data = JSON.parse(await readFile(join(root, 'courses.json'), 'utf8'));
-const expected = data.courses.filter(c => c.status !== 'hidden');
+// The hub lists the course with the soonest test first (ties keep courses.json order).
+const daysTo = d => { if (!d) return null; const p = d.split('-').map(Number), t = new Date(p[0], p[1] - 1, p[2]), t0 = new Date(); t0.setHours(0, 0, 0, 0); return Math.round((t - t0) / 864e5); };
+const soonest = c => Math.min(Infinity, ...c.units.map(u => daysTo(u.testDate)).filter(n => n !== null && n >= 0));
+const expected = data.courses.filter(c => c.status !== 'hidden').map((c, i) => ({ c, i, t: soonest(c) })).sort((a, b) => a.t - b.t || a.i - b.i).map(x => x.c);
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); };
 
@@ -73,6 +76,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', '
   const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const at = n => { const d = new Date(); d.setDate(d.getDate() + n); return fmt(d); };
   const sample = JSON.parse(JSON.stringify(data));
+  sample.courses.forEach(c => c.units.forEach(u => delete u.testDate));
   const shownC = sample.courses.filter(c => c.status !== 'hidden');
   const last = shownC[shownC.length - 1], mid = shownC[1];
   last.units[0].testDate = at(7);

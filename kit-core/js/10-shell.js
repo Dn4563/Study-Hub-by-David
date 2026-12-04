@@ -388,7 +388,7 @@ function render() {
       ? '<p class="kicker">' + esc(COURSE.name + ", " + UNIT.label) + "</p><h1>" + esc(UNIT.title) + "</h1>" + (test ? '<p class="testchip">' + esc(test) + "</p>" : "")
       : '<p class="slimline"><span class="slimt">' + esc(UNIT.mid ? UNIT.title : UNIT.label + ": " + UNIT.title) + "</span>" + (test ? '<span class="slimd">' + esc(test) + "</span>" : "") + "</p>") +
     "</header>";
-  h += navHTML() + (typeof planBarHTML === "function" ? planBarHTML() : "") + (typeof focusBarHTML === "function" ? focusBarHTML() : "");
+  h += navHTML() + (typeof planBarHTML === "function" ? planBarHTML() : "") + (typeof focusBarHTML === "function" ? focusBarHTML() : "") + (UNIT.mid && typeof midMockBarHTML === "function" ? midMockBarHTML() : "");
   if (["guide", "flash"].indexOf(UI.tab) >= 0 && !UI.run) {
     const dp = deckPickerHTML(),
       ob = UI.tab === "flash" && typeof fcOptsBtn === "function" ? fcOptsBtn() : "";
@@ -396,6 +396,8 @@ function render() {
   }
   h += '<main id="main">' + view() + "</main>" + creditLine();
   document.getElementById("app").innerHTML = h;
+  /* A timed mock midterm hides Check Answer and Gemini grading until it's submitted (js/78-midterm.js). */
+  document.body.classList.toggle("pthold", typeof midHold === "function" && midHold());
   /* Keep the current tab in view when the tab row scrolls sideways (phones), since rebuilding resets the scroll. */
   const row = document.querySelector(".tabrow"),
     cur = row && row.querySelector(".tab[aria-current]");

@@ -15,22 +15,26 @@
         {
           "label": "Unit 0",
           "title": "Perspectives, research methods, statistics",
-          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u0"
+          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u0",
+          "testDate": "2026-12-11"
         },
         {
           "label": "Unit 1",
           "title": "Neurons, the brain, senses, sleep and drugs",
-          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u1"
+          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u1",
+          "testDate": "2026-12-11"
         },
         {
           "label": "Unit 5",
           "title": "Health psychology, disorders, treatment",
-          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u5"
+          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#u5",
+          "testDate": "2026-12-11"
         },
         {
           "label": "AAQ & EBQ",
           "title": "Free response practice",
-          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#frq"
+          "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#frq",
+          "testDate": "2026-12-11"
         }
       ],
       "links": [
@@ -55,12 +59,14 @@
         {
           "label": "Unit 2",
           "title": "Networks of Exchange",
-          "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u2"
+          "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u2",
+          "testDate": "2026-12-15"
         },
         {
           "label": "Unit 3",
           "title": "Land-Based Empires",
-          "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u3"
+          "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u3",
+          "testDate": "2026-12-15"
         }
       ]
     },
@@ -77,17 +83,20 @@
         {
           "label": "Chapter 3",
           "title": "Matter",
-          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch03"
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch03",
+          "testDate": "2026-12-17"
         },
         {
           "label": "Chapter 4",
           "title": "Elements, Atoms, and Ions",
-          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch04"
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch04",
+          "testDate": "2026-12-17"
         },
         {
           "label": "Chapter 5",
           "title": "Nomenclature",
-          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch05"
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch05",
+          "testDate": "2026-12-17"
         }
       ]
     },
@@ -104,7 +113,8 @@
         {
           "label": "Test 1",
           "title": "Avraham to Nation",
-          "url": "https://dn4563.github.io/Jewish-History-Study-Kit/#u1"
+          "url": "https://dn4563.github.io/Jewish-History-Study-Kit/#u1",
+          "testDate": "2026-12-16"
         }
       ]
     },
@@ -121,12 +131,14 @@
         {
           "label": "Unit 1",
           "title": "Business, Competition, and New Ideas",
-          "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#u1"
+          "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#u1",
+          "testDate": "2026-12-11"
         },
         {
           "label": "Unit 2",
           "title": "Marketing",
-          "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#u2"
+          "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#u2",
+          "testDate": "2026-12-11"
         }
       ]
     }

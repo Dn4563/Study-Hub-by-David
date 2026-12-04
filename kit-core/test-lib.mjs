@@ -816,6 +816,20 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     const mock0 = P.w.eval("PT.secs[0].qs.map((q) => q.id)");
     ok(mock0.length >= Math.min(40, 10) && mu.every((u) => mock0.some((id) => id.startsWith(u + ":")) || !P.w.eval("UNITDATA[" + JSON.stringify(u) + "].practice.sections.some((s) => s.questions.some((q) => q.type === 'mcq'))")), "mock midterm draws from every unit with multiple choice");
     ok(P.w.eval("PT.secs[0].qs.every((q) => !q.src || PT.secs[0].sources[q.src])"), "mock questions keep their sources");
+    {
+      const cfg = P.w.eval("MIDCFG"),
+        mk = P.w.eval("(() => { const c = {}; PT.secs[0].qs.forEach((q) => (c[q.type] = (c[q.type] || 0) + 1)); return c; })()");
+      if (cfg.date) {
+        ok(P.q(".midinfo") && P.q(".midinfo").textContent.includes(P.w.eval("mdDay(midSchool())")) && (!cfg.time || P.q(".midinfo").textContent.includes(cfg.time)), "the midterm page shows the school's day and time");
+        ok(/^Midterm (on|today|tomorrow)|^$/.test(P.w.eval("midTestLabel()")), "the header counts down to the school's date");
+      }
+      ok(P.q(".midinfo") && P.q(".midinfo").textContent.includes(cfg.format || "not posted yet"), "the midterm page shows the format (or says it isn't posted)");
+      if (cfg.mc) ok((mk.mcq || 0) >= Math.min(cfg.mc, 30) && (mk.mcq || 0) <= cfg.mc + 6, "the mock has about " + cfg.mc + " multiple-choice questions (" + mk.mcq + ")");
+      if (cfg.aaq) ok(mk.wfr === cfg.aaq && P.w.eval("!!D.practice.frq"), "the mock has " + cfg.aaq + " AAQ, graded by the AAQ checker");
+      if (cfg.frq) ok(mk.frq === cfg.frq.n && P.w.eval("PT.secs[0].qs.filter((q) => q.type === 'frq').every((q) => q.parts.every((p) => p.check && p.check.length))"), "the mock has " + cfg.frq.n + " FRQs, each with a checklist");
+      const types = P.w.eval("PT.secs[0].qs.map((q) => q.type)");
+      ok(types.lastIndexOf("mcq") < Math.max(types.indexOf("wfr"), types.indexOf("frq"), types.length), "written questions come after the multiple choice");
+    }
     // setup: pick the first day, drop the last unit, read first, quick check on
     P.click(P.q('[data-act="midsetup"]'), "Set it up");
     ok(P.q("#modalhost .modal"), "setup opens in a pop-up");
@@ -874,6 +888,35 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     P.go("mid", "Midterm review tab");
     P.click(P.q('[data-act="midnew"]'), "New mock");
     ok(P.w.eval("PT.secs[0].qs.map((q) => q.id).join()") !== mock1 && P.w.eval("midMock().done") === 0, "New mock gives other questions and clears answers");
+    // The timed mock: pick +50%, answers aren't checked while the clock runs, Submit grades everything; time running out submits too.
+    if (P.w.eval("midMins()")) {
+      P.click(P.q('[data-act="midmock"]'), "Take the mock midterm");
+      ok(P.qa('#modalhost [data-act="midmult"]').length === 4, "mock setup offers regular, +50%, +100% and no timer");
+      P.click(P.q('#modalhost [data-act="midmult"][data-m="1.5"]'), "+50%");
+      P.click(P.q('#modalhost [data-act="midmstart"]'), "Start");
+      const left = P.w.eval("SAVE.mid.mock.endAt - Date.now()") / 60000;
+      ok(P.w.eval("UI.tab") === "exam" && Math.abs(left - P.w.eval("midMins()") * 1.5) < 1, "the mock starts with 1.5x the exam time");
+      ok(P.q(".midbar #midtime") && P.d.body.classList.contains("pthold"), "the clock shows and checking is held");
+      const first = P.w.eval("(() => { const s = PT.secs[0], id = s.order[s.cur]; return { id: id, type: s.byId[id].type }; })()");
+      if (first.type === "mcq") {
+        P.click(P.q('[data-act="ptopt"]'), "pick an answer");
+        ok(P.w.eval("PT.secs[0].st[" + JSON.stringify(first.id) + "].sel") !== null && !P.w.eval("PT.secs[0].st[" + JSON.stringify(first.id) + "].checked"), "while the clock runs, an answer is saved but not checked");
+      }
+      P.click(P.q('[data-act="midsubmit"]'), "Submit mock");
+      ok(P.w.eval("SAVE.mid.mock.submitted") && !P.q(".midbar") && !P.d.body.classList.contains("pthold"), "Submit ends the mock");
+      if (first.type === "mcq") ok(P.w.eval("PT.secs[0].st[" + JSON.stringify(first.id) + "].checked"), "Submit grades every answered question");
+      ok(/Mock midterm results/.test(P.q("main").textContent), "Submit opens the results");
+      P.go("mid", "Midterm review tab");
+      ok(/Your last mock/.test(P.q(".midmock").textContent), "the midterm page shows the last mock's score");
+      P.click(P.q('.midmock [data-act="midnew"]'), "New mock");
+      P.click(P.q('[data-act="midmock"]'), "Take the mock midterm");
+      P.click(P.q('#modalhost [data-act="midmult"][data-m="1"]'), "Regular time");
+      P.click(P.q('#modalhost [data-act="midmstart"]'), "Start");
+      P.w.eval("SAVE.mid.mock.endAt = Date.now() - 1; midTick()");
+      ok(P.w.eval("SAVE.mid.mock.submitted && SAVE.mid.mock.timeUp"), "when time runs out, the mock is submitted");
+      assertNoErrors("timed mock");
+      P.go("mid", "Midterm review tab");
+    }
     P.click(P.q('[data-act="midreset"]'), "Start over");
     ok(!P.w.eval("SAVE.mid") || !P.w.eval("SAVE.mid.setup"), "Start over clears the setup");
     ok(P.q('[data-act="midsetup"]'), "after Start over the page offers setup again");

@@ -13,27 +13,30 @@ const midPicked = () => {
   return midUnits().filter((u) => !M.units || !M.units.length || M.units.indexOf(u.id) >= 0);
 };
 const midShort = (u) => u.label + (u.title && u.title !== u.label ? ": " + u.title : "");
-/* Monday of midterm week, from course.json. */
-const midWeek = () => {
-  if (!MIDCFG || !MIDCFG.week) return null;
-  const p = MIDCFG.week.split("-").map(Number);
+const isoDate = (s) => {
+  const p = String(s).split("-").map(Number);
   return new Date(p[0], p[1] - 1, p[2]);
+};
+/* The school's midterm day for this course (course.json "date"), or the start of midterm week ("week"). */
+const midSchool = () => (MIDCFG && MIDCFG.date ? isoDate(MIDCFG.date) : null);
+const midWeek = () => (MIDCFG && MIDCFG.week ? isoDate(MIDCFG.week) : midSchool());
+/* The student's day: their own choice, else the school's. */
+const midDateISO = () => {
+  const M = midState();
+  return M.date || (!M.nodate && MIDCFG && MIDCFG.date) || null;
 };
 const mdDay = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 const mdMonth = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 function midDaysLeft() {
-  const M = midState();
-  if (!M.date) return null;
-  const p = M.date.split("-").map(Number);
-  return Math.round((new Date(p[0], p[1] - 1, p[2]) - today0()) / DAY);
+  const d = midDateISO();
+  return d ? Math.round((isoDate(d) - today0()) / DAY) : null;
 }
 function midTestLabel() {
-  const M = midState(),
+  const d = midDateISO(),
     n = midDaysLeft();
-  if (M.date && n !== null) {
+  if (d && n !== null) {
     if (n < 0) return "";
-    const p = M.date.split("-").map(Number);
-    return n === 0 ? "Midterm today" : n === 1 ? "Midterm tomorrow" : "Midterm on " + mdDay(new Date(p[0], p[1] - 1, p[2]));
+    return n === 0 ? "Midterm today" : n === 1 ? "Midterm tomorrow" : "Midterm on " + mdDay(isoDate(d));
   }
   const w = midWeek();
   return w && today0() - w < 5 * DAY ? "Midterms: week of " + mdMonth(w) : "";
@@ -200,6 +203,144 @@ function midRebuildMock() {
   TABS = [["mid", "Midterm review"]].concat(D.practice.sections.length ? [["exam", "Mock midterm"]] : [], [["set", "Settings"]]);
 }
 
+/* "Fri, Dec 11, 8–10 A.M. Extended time: ... Format: ..." from course.json. */
+function midInfoHTML() {
+  if (!MIDCFG) return "";
+  const s = midSchool();
+  return (
+    '<p class="midinfo">' +
+    (s ? "<b>" + esc((mdDay(s) + (MIDCFG.time ? ", " + MIDCFG.time : "")).replace(/\.$/, "")) + ".</b> " + (MIDCFG.extraTime ? esc(MIDCFG.extraTime) + ". " : "") : "") +
+    "<b>Format:</b> " +
+    esc(MIDCFG.format || "not posted yet") +
+    ".</p>"
+  );
+}
+
+/* ---------- timed mock midterm ----------
+   Started from this page: Regular time (course.json "mins", 120 for an 8–10 A.M. exam), +50% or +100%, or no timer.
+   While the clock runs, answers are kept but not checked (Check Answer is hidden); Submit, or time running out,
+   grades everything at once and opens the results by unit. The clock is the AAQ & EBQ mock's (js/94-fr.js):
+   pinned at the top, can be hidden, comes back and turns red at 5 minutes left. Saved in SAVE.mid.mock. */
+const MID_MULTS = [
+  [1, "Regular time"],
+  [1.5, "+50% extended time"],
+  [2, "+100% extended time"],
+];
+const midMins = () => (MIDCFG && MIDCFG.mins) || 0;
+const midMockS = () => midState().mock || null;
+const midRunning = () => {
+  const k = SAVE && SAVE.mid && SAVE.mid.mock;
+  return !!(k && k.endAt && !k.submitted);
+};
+const midHold = () => !!(UNIT && UNIT.mid && midRunning());
+let MID_IV = null;
+function midTimer() {
+  const on = midRunning();
+  if (on && !MID_IV) MID_IV = setInterval(midTick, 1000);
+  if (!on && MID_IV) {
+    clearInterval(MID_IV);
+    MID_IV = null;
+  }
+}
+function midTick() {
+  if (!midRunning()) return midTimer();
+  const m = midMockS(),
+    left = m.endAt - Date.now(),
+    e = document.getElementById("midtime");
+  if (left <= 0) return midSubmit(true);
+  if (e) e.textContent = frClock(left);
+  if (left <= 5 * 60000 && !m.warned) {
+    m.warned = true;
+    m.hidden = false;
+    save();
+    render();
+  }
+}
+function midMockBarHTML() {
+  midTimer();
+  if (!midRunning()) return "";
+  const m = midMockS(),
+    left = m.endAt - Date.now(),
+    warn = left <= 5 * 60000;
+  return (
+    '<div class="frbar midbar' +
+    (warn ? " warn" : "") +
+    '" role="region" aria-label="Mock midterm clock"><span class="frclock">' +
+    (m.hidden && !warn ? '<span class="muted">Timer hidden</span>' : ICON.clock + '<span id="midtime">' + frClock(left) + "</span>" + (warn ? '<span class="frwarn"> left</span>' : "")) +
+    "</span>" +
+    (warn ? "" : '<button class="btn ghost small" data-act="midhide">' + (m.hidden ? "Show timer" : "Hide") + "</button>") +
+    (UI.tab !== "exam" ? '<button class="btn small sec" data-act="midmock">Back to the mock</button>' : "") +
+    '<button class="btn small sec frsub" data-act="midsubmit">Submit mock</button></div>' +
+    (warn ? '<p class="wnote bad" role="alert">Less than 5 minutes left.</p>' : "")
+  );
+}
+const midAnswered = (q, s) =>
+  q.type === "mcq" || q.type === "tf" ? s.sel !== null && s.sel !== undefined : q.type === "label" || q.type === "diagram" ? true : Object.values(s.ans || {}).some((v) => String(v || "").trim()) || !!String(s.work || "").trim();
+function midSubmit(timeUp) {
+  const m = midMockS(),
+    sec = PT.secs[0];
+  if (!m) return;
+  if (sec) sec.orig.forEach((id) => midAnswered(sec.byId[id], sec.st[id]) && gradeQ(sec.byId[id], sec.st[id], sec));
+  Object.assign(m, { submitted: true, timeUp: !!timeUp, endAt: 0 });
+  save();
+  PTsave();
+  midTimer();
+  PT.res = sec ? sec.exam : null;
+  UI.tab = "exam";
+  render();
+  window.scrollTo(0, 0);
+}
+function midMockSetup() {
+  if (UI.midMult === undefined) UI.midMult = 1;
+  const mins = midMins(),
+    mk = midMock();
+  openModal({
+    title: "Mock midterm",
+    body: () =>
+      "<h2>Mock midterm</h2><p>" +
+      esc(MIDCFG.format ? "Built like your midterm: " + MIDCFG.format + "." : plural(mk ? mk.n : 0, "question") + " from your units.") +
+      " A clock counts down at the top. While it runs, answers are checked only when you submit; when time runs out, the mock is submitted for you.</p>" +
+      '<div class="mopts">' +
+      MID_MULTS.map((x) => '<button data-act="midmult" data-m="' + x[0] + '" aria-pressed="' + (UI.midMult === x[0]) + '"><b>' + esc(x[1]) + "</b><span>" + esc(frMinText(Math.round(mins * x[0]))) + "</span></button>").join("") +
+      '<button data-act="midmult" data-m="0" aria-pressed="' +
+      (UI.midMult === 0) +
+      '"><b>No timer</b><span>Practice: check each answer as you go.</span></button></div>' +
+      '<p class="hint muted">Pick extended time only if your school approved it for you.' +
+      (mk && mk.done ? " Starting clears your answers on this mock." : "") +
+      '</p><div class="mfoot"><button class="btn ghost" data-act="mclose">Cancel</button><button class="btn" data-act="midmstart">Start</button></div>',
+  });
+}
+ACT.midmult = (t) => {
+  UI.midMult = Number(t.dataset.m);
+  modalRender();
+};
+ACT.midmstart = () => {
+  const M = midState(),
+    mult = UI.midMult || 0,
+    sec = PT.secs[0];
+  if (sec && mult) {
+    sec.orig.forEach((id) => (sec.st[id] = newSt()));
+    sec.cur = 0;
+    PTsave();
+  }
+  M.mock = mult ? { mult: mult, endAt: Date.now() + Math.round(midMins() * mult) * 60000, hidden: false, warned: false, submitted: false } : { mult: 0, untimed: true };
+  save();
+  closeModal(true);
+  PT.res = null;
+  goTool("exam");
+};
+ACT.midhide = () => {
+  const m = midMockS();
+  if (m) m.hidden = !m.hidden;
+  save();
+  render();
+};
+ACT.midsubmit = () => sure("Submit the mock?", "Your answers are graded now and you can't change them afterward.", "Submit", () => midSubmit(false));
+ACT.midres = () => {
+  PT.res = PT.secs[0] ? PT.secs[0].exam : null;
+  goTool("exam");
+};
+
 function midHTML() {
   const M = midState(),
     w = midWeek(),
@@ -221,7 +362,7 @@ function midHTML() {
   if (!M.setup) {
     h +=
       '<section class="panel midintro"><h2>Get ready for the midterm</h2><p>Mixed questions from every unit, a little each day, with more from the units you\'re weakest in. Then a mock midterm.</p>' +
-      (w ? '<p class="muted">Midterms are the week of ' + esc(mdMonth(w)) + ". The exact day, length and format aren't posted yet.</p>" : "") +
+      (midSchool() ? midInfoHTML() : w ? '<p class="muted">Midterms are the week of ' + esc(mdMonth(w)) + ". The exact day, length and format aren't posted yet.</p>" : "") +
       '<div class="qnav"><button class="btn" data-act="midsetup">Set it up (1 minute)</button><button class="btn sec" data-act="midgo">Just start mixed review</button></div></section>';
   } else {
     const n = midDaysLeft(),
@@ -235,6 +376,7 @@ function midHTML() {
       ", mixed from " +
       plural(midPicked().length, "unit") +
       ".</p>" +
+      midInfoHTML() +
       (today
         ? '<p class="midok">' + ICON.check + "Done today: " + (rounds > 1 ? done + " of " + rounds + " rounds (" + plural(today, "question") + ")" : plural(today, "question")) + ".</p>"
         : "") +
@@ -275,20 +417,25 @@ function midHTML() {
       '<p class="midcheck">Not sure where you stand? <button class="btn sec small" data-act="midcheck">Quick check: ' +
       plural(midPicked().length * 3, "question") +
       "</button></p>";
-  const mk = midMock();
-  if (mk)
-    h +=
-      '<section class="panel midmock"><div><h2>Mock midterm</h2><p class="muted">' +
-      plural(mk.n, "multiple-choice question") +
-      " from your units" +
-      (mk.none.length ? " (" + esc(mk.none.join(" and ")) + " " + (mk.none.length > 1 ? "have" : "has") + " no multiple choice, so practice " + (mk.none.length > 1 ? "them" : "it") + " in " + (mk.none.length > 1 ? "their units" : "its unit") + ")" : "") +
-      ". The real length and format aren't posted yet." +
-      (mk.done ? " So far: " + mk.done + " of " + mk.n + " answered, " + mk.pct + "% right." : "") +
-      '</p></div><div class="qnav"><button class="btn" data-act="midmock">' +
-      (mk.done ? (mk.done < mk.n ? "Continue the mock" : "See the mock") : "Take the mock midterm") +
-      "</button>" +
-      (mk.done ? '<button class="btn ghost" data-act="midnew">New mock</button>' : "") +
-      "</div></section>";
+  const mk = midMock(),
+    mm = midMockS();
+  if (mk) {
+    const what = MIDCFG.format ? "Built like your midterm: " + MIDCFG.format : plural(mk.n, "question") + " from your units",
+      noMC = mk.none.length ? " (" + mk.none.join(" and ") + " " + (mk.none.length > 1 ? "have" : "has") + " no multiple choice, so practice " + (mk.none.length > 1 ? "them" : "it") + " in " + (mk.none.length > 1 ? "their units" : "its unit") + ")" : "",
+      timed = midMins() ? ", " + frMinText(midMins()) + " like the real one, with extended time if you have it" : "";
+    let line, btns;
+    if (midRunning()) {
+      line = "Your mock is running. Answers are checked when you submit.";
+      btns = '<button class="btn" data-act="midmock">Back to the mock</button><button class="btn ghost" data-act="midsubmit">Submit mock</button>';
+    } else if (mm && mm.submitted) {
+      line = (mm.timeUp ? "Time ran out, so your mock was submitted. " : "") + "Your last mock: " + mk.pct + "% right on " + mk.done + " of " + mk.n + " answered.";
+      btns = '<button class="btn" data-act="midres">See the results</button><button class="btn ghost" data-act="midnew">New mock</button>';
+    } else {
+      line = what + noMC + timed + "." + (MIDCFG.format ? "" : " The real format isn't posted yet.") + (mk.done ? " So far: " + mk.done + " of " + mk.n + " answered, " + mk.pct + "% right." : "");
+      btns = '<button class="btn" data-act="midmock">' + (mk.done ? "Continue the mock" : "Take the mock midterm") + "</button>" + (mk.done ? '<button class="btn ghost" data-act="midnew">New mock</button>' : "");
+    }
+    h += '<section class="panel midmock"><div><h2>Mock midterm</h2><p class="muted">' + esc(line) + '</p></div><div class="qnav">' + btns + "</div></section>";
+  }
   if (frU.length)
     h +=
       '<p class="muted midfr">Written practice is in its own unit: ' +
@@ -311,13 +458,21 @@ function midSetup() {
     steps: [
       () =>
         "<h2>When is your midterm?</h2>" +
-        (w ? '<p class="muted">Midterms are the week of ' + esc(mdMonth(w)) + ". Pick your day if you know it.</p>" : "") +
+        (midSchool()
+          ? '<p class="muted">The school schedule says ' + esc(mdDay(midSchool()) + (MIDCFG.time ? ", " + MIDCFG.time : "")) + ". Change it only if yours is different (a make-up, for example).</p>"
+          : w
+            ? '<p class="muted">Midterms are the week of ' + esc(mdMonth(w)) + ". Pick your day if you know it.</p>"
+            : "") +
         '<div class="pldate"><input type="date" data-mid="date" min="' +
         isoDay(today0()) +
         '" value="' +
-        esc(M.date || "") +
+        esc(midDateISO() || "") +
         '" aria-label="Midterm date"></div><div class="chips">' +
-        (w ? [0, 1, 2, 3, 4].map((i) => new Date(w.getTime() + i * DAY)).filter((d) => d >= today0()).map((d) => mchip("date", isoDay(d), mdDay(d), M.date === isoDay(d))).join("") : "") +
+        (midSchool()
+          ? mchip("date", MIDCFG.date, mdDay(midSchool()) + " (school schedule)", midDateISO() === MIDCFG.date)
+          : w
+            ? [0, 1, 2, 3, 4].map((i) => new Date(w.getTime() + i * DAY)).filter((d) => d >= today0()).map((d) => mchip("date", isoDay(d), mdDay(d), M.date === isoDay(d))).join("")
+            : "") +
         mchip("nodate", "1", "Not sure yet", M.nodate) +
         "</div>",
       () =>
@@ -346,7 +501,7 @@ function midSetup() {
         "</div>",
       () =>
         '<h2>Your midterm review</h2><ul class="msum"><li>Midterm<span>' +
-        esc(M.date ? midTestLabel() || M.date : w ? "Week of " + mdMonth(w) : "Not set") +
+        esc(midDateISO() ? midTestLabel() || midDateISO() : w ? "Week of " + mdMonth(w) : "Not set") +
         "</span></li><li>Units<span>" +
         esc(
           us
@@ -412,11 +567,17 @@ ACT.midback = () => {
   UI.midRead = null;
   render();
 };
-ACT.midmock = () => goTool("exam");
+ACT.midmock = () => {
+  const mm = midMockS();
+  if (midMins() && !midRunning() && !(mm && mm.untimed) && !(mm && mm.submitted)) return midMockSetup();
+  PT.res = null;
+  goTool("exam");
+};
 ACT.midnew = () =>
   sure("Start a new mock?", "You get different questions, and your answers on this mock are cleared.", "New mock", () => {
     const M = midState();
     M.seed = (M.seed || 1) + 1;
+    M.mock = null;
     save();
     midRebuildMock();
     render();
@@ -437,7 +598,8 @@ function midRowHTML() {
     M = (JSON.parse(localStorage.getItem("sk:" + COURSE.id + ":mid:kit") || "{}") || {}).mid || null;
   } catch (e) {}
   const w = midWeek(),
-    p = M && M.date ? M.date.split("-").map(Number) : null,
+    iso = (M && M.date) || (!(M && M.nodate) && MIDCFG && MIDCFG.date) || null,
+    p = iso ? iso.split("-").map(Number) : null,
     d = p ? new Date(p[0], p[1] - 1, p[2]) : null,
     when = d && d >= today0() ? "Midterm on " + mdDay(d) : w && today0() - w < 5 * DAY ? "Midterms: week of " + mdMonth(w) : "";
   return (

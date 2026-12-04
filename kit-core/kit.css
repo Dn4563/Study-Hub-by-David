@@ -666,3 +666,7 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 .nlist li { padding: 10px 0; border-top: 1px solid var(--rule); line-height: 1.5; }
 .nlist li:first-child { border-top: 0; }
 .newslink { margin: 14px 0 0; }
+
+/* Timed mock midterm (js/78-midterm.js): no checking until it's submitted */
+body.pthold [data-act="ptcheck"], body.pthold [data-act="gemgrade"], body.pthold [data-act="gemw"], body.pthold main [data-act="ptres"] { display: none; }
+.midinfo { margin: 10px 0 0; }

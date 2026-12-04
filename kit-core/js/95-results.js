@@ -56,7 +56,8 @@ function resHTML(group) {
   const secs = PT.secs.map((sec, si) => ({ sec: sec, si: si })).filter((x) => x.sec.mode === "exam" && x.sec.exam === group);
   let tot = 0,
     ok = 0,
-    done = 0;
+    done = 0,
+    qn = 0;
   const byType = {},
     byTopic = {},
     rows = [];
@@ -65,16 +66,20 @@ function resHTML(group) {
       const q = x.sec.byId[id],
         s = x.sec.st[id],
         f0 = frac(q, s),
-        f = f0 === null ? 0 : f0;
-      tot++;
+        /* An AAQ or EBQ counts its real points (7), like the section score; everything else counts 1. */
+        w = q.type === "wfr" ? q.parts.reduce((m, p) => m + (p.max || 1), 0) : 1,
+        f = f0 === null ? 0 : f0 * w;
+      tot += w;
+      qn++;
       ok += f;
       if (f0 !== null) done++;
-      const T = (byType[TYPE_NAME[q.type]] = byType[TYPE_NAME[q.type]] || { ok: 0, tot: 0, n: 0 });
-      T.tot++;
+      const T = (byType[TYPE_NAME[q.type]] = byType[TYPE_NAME[q.type]] || { ok: 0, tot: 0, n: 0, q: 0 });
+      T.tot += w;
+      T.q++;
       T.ok += f;
       if (f0 !== null) T.n++;
       const P = (byTopic[topicOf(q)] = byTopic[topicOf(q)] || { ok: 0, tot: 0, bad: 0, none: 0 });
-      P.tot++;
+      P.tot += w;
       P.ok += f;
       if (f0 === null) P.none++;
       else if (f0 < 1) P.bad++;
@@ -94,7 +99,7 @@ function resHTML(group) {
     " points (" +
     pct +
     "%)</p><p>Partial credit counts." +
-    (done < tot ? " " + plural(tot - done, "question") + " not answered or self-marked yet, worth 0 points." : "") +
+    (done < qn ? " " + plural(qn - done, "question") + " not answered or self-marked yet, worth 0 points." : "") +
     " " +
     (pct >= 85 ? "Strong. Review the few misses below." : pct >= 70 ? "Solid, but the topics below still need work." : "Not there yet. Use the study list below, then retake this exam.") +
     "</p></div>";
@@ -104,7 +109,7 @@ function resHTML(group) {
       .map((k) => {
         const t = byType[k],
           p = Math.round((t.ok / t.tot) * 100);
-        return '<div class="wkrow"><div class="wkhead"><b>' + esc(k) + "</b><span>" + fmt1(t.ok) + " of " + t.tot + " points" + (t.n < t.tot ? ", " + (t.tot - t.n) + " not answered" : "") + "</span></div>" + barHTML(p) + "</div>";
+        return '<div class="wkrow"><div class="wkhead"><b>' + esc(k) + "</b><span>" + fmt1(t.ok) + " of " + t.tot + " points" + (t.n < t.q ? ", " + (t.q - t.n) + " not answered" : "") + "</span></div>" + barHTML(p) + "</div>";
       })
       .join("") +
     "</div>";

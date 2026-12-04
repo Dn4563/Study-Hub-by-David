@@ -8,6 +8,46 @@
   },
   "items": [
     {
+      "id": "2026-12-04-midterm-psych",
+      "date": "2026-12-04",
+      "size": "major",
+      "course": "psych",
+      "title": "Psych midterm: Fri, Dec 11, 8–10 A.M.",
+      "text": "50 multiple choice + 1 AAQ on Units 0, 1 and 5. Midterm review now has a mock built the same way, with a 2-hour countdown (or 3 or 4 hours with extended time)."
+    },
+    {
+      "id": "2026-12-04-midterm-apbus",
+      "date": "2026-12-04",
+      "size": "major",
+      "course": "apbus",
+      "title": "Business midterm: Fri, Dec 11, 8–10 A.M.",
+      "text": "50 multiple choice + 2 FRQs on Unit 2. Midterm review now has a mock built the same way, with a 2-hour countdown (or 3 or 4 hours with extended time)."
+    },
+    {
+      "id": "2026-12-04-bus-frq",
+      "date": "2026-12-04",
+      "size": "small",
+      "course": "apbus",
+      "title": "FRQ practice for Unit 2",
+      "text": "Four practice FRQs with data (pricing, promotion, research, channels), in Unit 2's Practice Test. The checker marks each part, and Gemini can grade it."
+    },
+    {
+      "id": "2026-12-04-midterm-apworld",
+      "date": "2026-12-04",
+      "size": "small",
+      "course": "apworld",
+      "title": "World midterm: Tue, Dec 15, 8–10 A.M.",
+      "text": "The format isn't posted yet. Midterm review counts down to it, and its mock has the real 2-hour countdown (or 3 or 4 hours with extended time)."
+    },
+    {
+      "id": "2026-12-04-midterm-chem",
+      "date": "2026-12-04",
+      "size": "small",
+      "course": "chem",
+      "title": "Chem midterm: Thu, Dec 17, 8–10 A.M.",
+      "text": "The format isn't posted yet. Midterm review counts down to it, and its mock has the real 2-hour countdown (or 3 or 4 hours with extended time)."
+    },
+    {
       "id": "2026-11-27-start",
       "date": "2026-11-27",
       "size": "major",
@@ -19,7 +59,12 @@
       "id": "2026-11-27-midterm",
       "date": "2026-11-27",
       "size": "major",
-      "course": ["psych", "chem", "apworld", "apbus"],
+      "course": [
+        "psych",
+        "chem",
+        "apworld",
+        "apbus"
+      ],
       "title": "Midterm review",
       "text": "Open it from the course page: mixed questions from every unit, a little each day, with more from your weak units, plus a 40-question mock midterm. Midterms are the week of Dec 14."
     },
@@ -51,7 +96,11 @@
       "id": "2026-11-27-gemini",
       "date": "2026-11-27",
       "size": "small",
-      "course": ["psych", "chem", "apworld"],
+      "course": [
+        "psych",
+        "chem",
+        "apworld"
+      ],
       "title": "One Gemini key for every kit",
       "text": "Add a free Gemini key once in Settings and it grades written answers in every kit. If the key stops working, a pop-up lets you update it."
     },

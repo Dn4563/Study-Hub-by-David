@@ -784,30 +784,37 @@ function syncMain() {
     m.pm = Object.assign({}, r.pm);
   }
 }
-function checkCur() {
-  const c = cur3();
-  if (c.q.type === "wfr") {
+/* Grade one question (Check Answer, or every answered question when a timed mock is submitted). Returns false if
+   there is nothing to grade yet. */
+function gradeQ(q, s, sec) {
+  if (q.type === "wfr") {
     /* Check (or recheck after editing): the key-word checker grades every part; earlier overrides and AI grades are dropped. */
-    c.s.auto = frqGrade(c.q, c.v.sec.sources[c.q.src], c.s.ans);
-    c.s.ai = null;
-    c.s.aiErr = "";
-    c.s.pm = {};
-    c.s.revealed = true;
-  } else if (isWritten(c.q)) {
-    if (isTyped(c.q) && !c.s.revealed) c.q.parts.forEach((p) => (c.s.pm[p.k] = typedOk(c.s.ans[p.k], p.accept)));
-    else if (hasKw(c.q) && !c.s.revealed) kwGrade(c.q, c.s);
-    c.s.revealed = true;
-  }
-  else if (c.q.type === "label" || c.q.type === "diagram") {
-    const it = itemsOf(c.q);
-    if (c.s.checked || !it.every((x, i) => c.s.items[i] !== undefined)) return;
-    c.s.checked = true;
-    c.s.correct = it.every((x, i) => c.s.items[i] === x.ans);
+    s.auto = frqGrade(q, sec.sources[q.src], s.ans);
+    s.ai = null;
+    s.aiErr = "";
+    s.pm = {};
+    s.revealed = true;
+  } else if (isWritten(q)) {
+    if (isTyped(q) && !s.revealed) q.parts.forEach((p) => (s.pm[p.k] = typedOk(s.ans[p.k], p.accept)));
+    else if (hasKw(q) && !s.revealed) kwGrade(q, s);
+    s.revealed = true;
+  } else if (q.type === "label" || q.type === "diagram") {
+    const it = itemsOf(q);
+    if (s.checked || !it.every((x, i) => s.items[i] !== undefined)) return false;
+    s.checked = true;
+    s.correct = it.every((x, i) => s.items[i] === x.ans);
   } else {
-    if (c.s.sel === null || c.s.checked) return;
-    c.s.checked = true;
-    c.s.correct = c.s.sel === c.q.ai;
+    if (s.sel === null || s.checked) return false;
+    s.checked = true;
+    s.correct = s.sel === q.ai;
   }
+  return true;
+}
+function checkCur() {
+  /* A timed mock midterm is running: answers are kept, and graded when it's submitted (js/78-midterm.js). */
+  if (typeof midHold === "function" && midHold()) return render();
+  const c = cur3();
+  if (gradeQ(c.q, c.s, c.v.sec) === false) return;
   syncMain();
   render();
 }

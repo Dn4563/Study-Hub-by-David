@@ -33,8 +33,9 @@ const ICON = {
   gear: svg('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.2"/>', 20),
 };
 
-/* Midterm review (course.json "midterm": { "week": "YYYY-MM-DD", "units": [...], "mockQs": 40 }): a page at #mid built
-   from the course's units, for courses with 2 or more units that have cards. */
+/* Midterm review (course.json "midterm": { "date": "YYYY-MM-DD", "time": "8–10 A.M.", "extraTime": "...", "mins": 120,
+   "format": "50 multiple choice + 1 AAQ", "mc": 50, "aaq": 1, "frq": { "n": 2, "units": ["u2"] }, "units": [...] }):
+   a page at #mid built from the course's units, for courses with 2 or more units that have cards. */
 const MIDCFG = COURSE.midterm || null;
 const midUnits = () =>
   MIDCFG ? COURSE.units.filter((u) => (!MIDCFG.units || MIDCFG.units.indexOf(u.id) >= 0) && UNITDATA[u.id] && (UNITDATA[u.id].decks || []).some((d) => !d.optional)) : [];
@@ -93,7 +94,7 @@ function midData() {
     }
     return a;
   };
-  const N = (MIDCFG && MIDCFG.mockQs) || 40,
+  const N = (MIDCFG && (MIDCFG.mc || MIDCFG.mockQs)) || 40,
     groups = [],
     sources = {};
   /* Each picked unit's multiple-choice questions, in groups (questions that share a source stay together). */
@@ -147,20 +148,55 @@ function midData() {
   });
   const none = pools.filter((p) => !p.n).map((p) => p.u.label);
   const qs = [].concat(...mix(groups));
-  if (qs.length)
+  /* Written part of the mock: AAQs from the course's free-response unit (Psych), or FRQs from the named units
+     (Business). They come after the multiple choice, as on the real exam. */
+  const written = [];
+  if (MIDCFG && MIDCFG.aaq) {
+    const fu = COURSE.units.find((u) => UNITDATA[u.id] && UNITDATA[u.id].fr);
+    if (fu) {
+      mix(UNITDATA[fu.id].fr.items.filter((q) => q.grader === "aaq"))
+        .slice(0, MIDCFG.aaq)
+        .forEach((q) => {
+          const id = "frq:" + q.id;
+          written.push(Object.assign({}, q, { id: id, src: id, unit: fu.id, topic: fu.label + ": AAQ" }));
+          sources[id] = q.source;
+        });
+      data.practice.frq = UNITDATA[fu.id].practice.frq;
+    }
+  }
+  if (MIDCFG && MIDCFG.frq) {
+    const pool = [];
+    COURSE.units
+      .filter((u) => (MIDCFG.frq.units || []).indexOf(u.id) >= 0 && UNITDATA[u.id] && pick.indexOf(u) >= 0)
+      .forEach((u) => (UNITDATA[u.id].practice.sections || []).forEach((s) => s.questions.forEach((q) => q.type === "frq" && pool.push({ q: q, s: s, u: u }))));
+    mix(pool)
+      .slice(0, MIDCFG.frq.n || 2)
+      .forEach((x) => {
+        const c = Object.assign({}, x.q, { id: x.u.id + ":" + x.q.id, topic: x.u.label + ": " + (x.q.topic || "FRQ"), unit: x.u.id });
+        if (x.q.src) {
+          c.src = x.u.id + ":" + x.q.src;
+          sources[c.src] = (x.s.sources || {})[x.q.src];
+        }
+        written.push(c);
+      });
+  }
+  const all = qs.concat(written);
+  const fmt = MIDCFG && MIDCFG.format;
+  if (all.length)
     data.practice.sections.push({
       name: "Mock midterm",
       mode: "exam",
       exam: "Mock midterm",
       tips: [
-        "Multiple-choice questions from the units you picked, split evenly." + (none.length ? " " + none.join(" and ") + (none.length > 1 ? " have" : " has") + " no multiple-choice practice, so " + (none.length > 1 ? "they aren't" : "it isn't") + " in the mock; practice " + (none.length > 1 ? "them" : "it") + " in " + (none.length > 1 ? "their units" : "its unit") + "." : ""),
-        "The real midterm's length and format aren't posted yet, so treat this as practice, not a preview.",
-        "To time yourself, open Options and turn on the timer.",
+        (fmt ? "Built like your midterm: " + fmt + "." : "Multiple-choice questions from the units you picked, split evenly.") +
+          (none.length ? " " + none.join(" and ") + (none.length > 1 ? " have" : " has") + " no multiple-choice practice, so " + (none.length > 1 ? "they aren't" : "it isn't") + " in the multiple choice; practice " + (none.length > 1 ? "them" : "it") + " in " + (none.length > 1 ? "their units" : "its unit") + "." : ""),
+        fmt ? "The questions are practice, written for this kit, not the real exam." : "The real midterm's format isn't posted yet, so treat this as practice, not a preview.",
+        "Start it from Midterm review to get a countdown like the real exam (with extended time if you have it). While the clock runs, answers are checked only when you submit.",
       ],
-      none: none,
       examTips: ["Answer every question, then check your score by unit."],
       sources: sources,
-      questions: qs,
+      none: none,
+      questions: all,
     });
   return data;
 }

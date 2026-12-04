@@ -110,7 +110,8 @@ function newsDialog(N, steps, onEnd) {
   const dlg = document.createElement('dialog');
   dlg.className = 'news';
   dlg.setAttribute('aria-label', "What's new");
-  let i = 0;
+  let i = 0, ended = false;
+  const end = () => { if (ended) return; ended = true; if (dlg.open) dlg.close(); dlg.remove(); if (onEnd) onEnd(); };
   const draw = () => {
     dlg.innerHTML = `<div class="ntop">${steps.length > 1 ? `<span class="ndots" role="img" aria-label="Step ${i + 1} of ${steps.length}">${steps.map((s, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span>` : '<span></span>'}<button class="nx" type="button" data-n="x" aria-label="Close">✕</button></div>${steps[i]}
       <div class="nfoot"><button type="button" class="nb ghost" data-n="back"${i ? '' : ' disabled'}>Back</button><button type="button" class="nb" data-n="next">${i < steps.length - 1 ? 'Next' : 'Got it'}</button></div>`;
@@ -119,11 +120,11 @@ function newsDialog(N, steps, onEnd) {
   dlg.addEventListener('click', e => {
     const b = e.target.closest('[data-n]');
     if (!b) return;
-    if (b.dataset.n === 'x') dlg.close();
+    if (b.dataset.n === 'x') end();
     else if (b.dataset.n === 'back' && i > 0) { i--; draw(); }
-    else if (b.dataset.n === 'next') { if (i < steps.length - 1) { i++; draw(); } else dlg.close(); }
+    else if (b.dataset.n === 'next') { if (i < steps.length - 1) { i++; draw(); } else end(); }
   });
-  dlg.addEventListener('close', () => { dlg.remove(); if (onEnd) onEnd(); });
+  dlg.addEventListener('close', end);
   document.body.appendChild(dlg);
   draw();
   dlg.showModal();

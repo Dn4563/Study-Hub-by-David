@@ -81,6 +81,21 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
     - David is fine with changing Phineas's wording and splitting cards (Psych CLAUDE.md updated; a re-import rewrites `cards.md`, so check the diff).
   - **Time is a dropdown** (15 min to 5 hours, `minsSelectHTML` in `js/05-modal.js`) in Tonight's session, the Study plan and Midterm review, instead of 4 fixed buttons. Plans saved with the old "90+" button still count as 2 hours. Midterm days over about an hour split into rounds of up to 45 questions ("2 hours a day: 2 rounds of 42 questions").
   - **Study plan: exact days.** A new step, "How many days do you want to study?", has a dropdown from 1 day up to the days left before the test (max 14; 7 by default with no date). The route starts today, runs that many days, and puts the mock and re-check on the last day. Saved as `P.days`; old plans are unchanged.
+- **Midterms (Dec 4, work branch, waiting for "push"):** from the school's Midterm Exam Schedule 2026 (David uploaded it) and David's notes. Every exam is 8–10 A.M.; extended time until 11 (+50%) or 12 (+100%); Fri Dec 18 is make-up day (doctor's note only).
+
+  | Course | Day | Format |
+  |---|---|---|
+  | AP Psychology | Fri Dec 11 | 50 multiple choice + 1 AAQ; Units 0, 1, 5 ("I think", VERIFY; Perception counted with Unit 1) |
+  | AP Business | Fri Dec 11 | 50 multiple choice + 2 FRQs on Unit 2; Units 1 and 2 (David unsure about part of Unit 3: VERIFY) |
+  | AP Lang | Mon Dec 14 | one essay: rhetorical analysis or argument (no kit yet; a small Lang kit is planned, waiting for David's materials) |
+  | AP World | Tue Dec 15 | not known yet |
+  | Jewish History (10th Grade Judaic Studies) | Wed Dec 16, 12:30 | not known; VERIFY that it is the Jewish History exam |
+  | Pre-AP Chemistry | Thu Dec 17 | not known yet |
+
+  - `course.json` `midterm` now holds `date`, `time`, `extraTime`, `mins` (120), `format`, `mc`, `aaq` (Psych), `frq` (`{n, units}`, Business), `units` and a `verify` note. The midterm page shows the day, time, extended time and format; setup and countdown start from the school's day.
+  - Mock midterm: Psych = 50 multiple choice + 1 of our AAQs; Business = 50 multiple choice + 2 Unit 2 FRQs; World and Chem stay 40 multiple choice until their formats come. Started from Midterm review with Regular / +50% / +100% / No timer; a countdown bar like the AAQ & EBQ mock; while it runs, Check Answer and Gemini are hidden; Submit or time running out grades everything (`gradeQ` in `js/90-pt.js`).
+  - Business Unit 2: new Practice Test section "FRQ practice (Unit 2)", 4 FRQs (pricing, promotion metrics, research and targeting, life cycle and channels), written from the Unit 2 cards (`scripts/practice-src/u2_frq.py`), each part with a model answer and key-word checklist. FRQ format VERIFY until David sends a real one.
+  - Hub: every unit on a midterm has its `testDate`, so the hub shows "Test on Fri, Dec 11" and lists Psych and Business first. News: one entry per course with its day and format, plus the Business FRQs.
 - **What's new (Nov 27, live on `main` the same day):** one update list for the whole site, `news.json` in the hub repo (id, date, `major`/`small`, `course`: id, ids or `all`, title, text). Every kit (`kit-core/js/06-news.js`) and the hub (`hub.js`, a `<dialog>`) read it when a page opens and show what this browser hasn't seen (`sk:news`, shared site-wide):
   - one screen per major change for the kit you're in, all small ones on one list, and other kits' updates (major and small) on an "Elsewhere on the site" screen, only for kits this browser has used;
   - a browser with no saved progress anywhere is new: everything is marked seen, nothing shows;
@@ -135,7 +150,7 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
 - **Wording:** be direct and precise; David notices word choice.
 
 ## Open items
-- **Midterms (week of Dec 14):** David sends each course's day, length, format and units; then set them in `course.json` `midterm` and fit the mock to the real format. Jewish History gets a midterm page once it has a second unit.
+- **Midterms:** formats still needed for World, Chem and Jewish History (and whether Business includes part of Unit 3); then set them in `course.json` `midterm` and fit the mock. AP Lang kit: waiting for David's class materials.
 - **Test dates:** add `testDate` in the hub's `courses.json` when David sends them.
 - **Diagram licenses:** license and author for the two Chem Ch 3 diagram images (David chose to leave these for now).
 - **Ch 4 mock test:** update it once the real test format is known.
