@@ -50,6 +50,11 @@ const UNIT = (() => {
 /* The midterm page's data: every deck and scenario of its units (ids prefixed with the unit, so they never clash),
    and a mock midterm of multiple-choice questions from the units the student picked, split evenly. Questions that
    share a source stay together. The same mock comes back on every visit until the student asks for a new one. */
+const midSecs = (u) => {
+  const all = (UNITDATA[u.id].practice && UNITDATA[u.id].practice.sections) || [],
+    bank = all.filter((s) => s.mode === "bank");
+  return bank.length ? bank : all;
+};
 function midData() {
   let M = {};
   try {
@@ -102,7 +107,8 @@ function midData() {
     const seen = {},
       byKey = {},
       keys = [];
-    (UNITDATA[u.id].practice.sections || []).forEach((s) =>
+    /* A unit's hidden "Midterm bank" (harder, exam-style questions) is used when it has one. */
+    (midSecs(u) || []).forEach((s) =>
       s.questions.forEach((q) => {
         if (q.type !== "mcq" || seen[q.stem + "|" + (q.src || "")]) return;
         seen[q.stem + "|" + (q.src || "")] = 1;
@@ -169,7 +175,7 @@ function midData() {
     const pool = [];
     COURSE.units
       .filter((u) => (MIDCFG.frq.units || []).indexOf(u.id) >= 0 && UNITDATA[u.id] && pick.indexOf(u) >= 0)
-      .forEach((u) => (UNITDATA[u.id].practice.sections || []).forEach((s) => s.questions.forEach((q) => q.type === "frq" && pool.push({ q: q, s: s, u: u }))));
+      .forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.questions.forEach((q) => q.type === "frq" && pool.push({ q: q, s: s, u: u }))));
     mix(pool)
       .slice(0, MIDCFG.frq.n || 2)
       .forEach((x) => {

@@ -126,6 +126,8 @@ const itemsOf = (q) => (q.type === "diagram" ? q.pins.map((p, i) => Object.assig
 
 function initPT() {
   D.practice.sections.forEach((s) => {
+    /* "bank" sections hold the mock midterm's questions only (js/00-core.js midData), not Practice Test sets. */
+    if (s.mode === "bank") return;
     const sec = { name: s.name, mode: s.mode || "practice", exam: s.exam || s.name, tips: s.tips || [], examTips: s.examTips || [], guide: s.guide || null, grader: s.grader || null, sources: Object.assign({}, s.sources || {}), qs: s.questions.slice(), byId: {}, cur: 0, st: {}, oo: {} };
     /* Practice sets for AAQ / EBQ also hold articles and prompts this browser generated with Gemini. */
     if (sec.grader && sec.mode === "practice" && typeof gemGenerated === "function") gemGenerated(sec.grader).forEach((g) => (sec.sources[g.src.id] = g.src, sec.qs.unshift(g.q)));

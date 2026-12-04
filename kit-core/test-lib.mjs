@@ -131,6 +131,9 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     }
     assertNoErrors(unit + " tabs");
 
+    // 2a0. Hidden "Midterm bank" sections never show in the Practice Test or count toward progress.
+    ok(P.w.eval("PT.secs.every((s) => s.mode !== 'bank')") && P.w.eval("TABS.length") > 0, "midterm bank sections stay out of the Practice Test");
+
     // 2a. Decks split by groups.json: card ids and section keys are the ones from before the split, so saved
     //     progress still matches; ids stay unique; notes, chains and scenarios point at decks that exist.
     const grp = P.w.eval(
@@ -827,6 +830,10 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
       if (cfg.mc) ok((mk.mcq || 0) >= Math.min(cfg.mc, 30) && (mk.mcq || 0) <= cfg.mc + 6, "the mock has about " + cfg.mc + " multiple-choice questions (" + mk.mcq + ")");
       if (cfg.aaq) ok(mk.wfr === cfg.aaq && P.w.eval("!!D.practice.frq"), "the mock has " + cfg.aaq + " AAQ, graded by the AAQ checker");
       if (cfg.frq) ok(mk.frq === cfg.frq.n && P.w.eval("PT.secs[0].qs.filter((q) => q.type === 'frq').every((q) => q.parts.every((p) => p.check && p.check.length))"), "the mock has " + cfg.frq.n + " FRQs, each with a checklist");
+      const hasBank = P.w.eval("midUnits().some((u) => UNITDATA[u.id].practice.sections.some((s) => s.mode === 'bank'))");
+      if (hasBank) {
+        ok(P.w.eval("(() => { const bankIds = new Set(); midUnits().forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.mode === 'bank' && s.questions.forEach((q) => bankIds.add(u.id + ':' + q.id)))); return PT.secs[0].qs.filter((q) => q.type === 'mcq').every((q) => bankIds.has(q.id) || !midUnits().find((u) => u.id === q.unit).id || !UNITDATA[q.unit].practice.sections.some((s) => s.mode === 'bank')); })()"), "the mock's multiple choice comes from the units' midterm banks");
+      }
       const types = P.w.eval("PT.secs[0].qs.map((q) => q.type)");
       ok(types.lastIndexOf("mcq") < Math.max(types.indexOf("wfr"), types.indexOf("frq"), types.length), "written questions come after the multiple choice");
     }

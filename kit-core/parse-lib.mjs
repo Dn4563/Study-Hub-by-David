@@ -178,6 +178,9 @@ export function parseUnit(dir) {
     watch: parseWatch(readIf(dir, "watch.md", "")),
     practice: JSON.parse(readIf(dir, "practice.json", '{"sections":[]}')),
   };
+  /* bank.json (optional, ours): hidden "Midterm bank" sections of exam-style questions, used only by the mock midterm.
+     Kept outside practice.json so an importer that rewrites practice.json never touches it. */
+  if (existsSync(join(dir, "bank.json"))) JSON.parse(readIf(dir, "bank.json", "{}")).sections.forEach((s) => data.practice.sections.push(Object.assign({}, s, { mode: "bank" })));
   // asks.json (optional): { "Term": [ { "q", "right", "wrong": [[text, why], ...], "exp" } ] } adds applied questions.
   const asks = JSON.parse(readIf(dir, "asks.json", "{}"));
   const byTerm = {};

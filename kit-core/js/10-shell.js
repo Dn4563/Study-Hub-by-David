@@ -22,6 +22,7 @@ function unitProgress(u) {
     total = 0;
   const pt = readJSON(keyOf(u, "pt"));
   data.practice.sections.forEach((s) => {
+    if (s.mode === "bank") return;
     const st = pt && pt.secs ? (pt.secs.find((x) => x.name === s.name) || {}).st || {} : {};
     s.questions.forEach((q) => {
       total++;
@@ -209,7 +210,7 @@ function initShell() {
   loadSave();
   indexCards();
   rebuild();
-  const secs = D.practice.sections;
+  const secs = D.practice.sections.filter((s) => s.mode !== "bank");
   /* The midterm page: its own overview, the mock midterm, and Settings. */
   if (UNIT.mid) {
     TABS = [["mid", "Midterm review"]];
