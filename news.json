@@ -8,6 +8,19 @@
   },
   "items": [
     {
+      "id": "2026-12-04-harder-mocks",
+      "date": "2026-12-04",
+      "size": "small",
+      "course": [
+        "psych",
+        "apbus",
+        "apworld",
+        "chem"
+      ],
+      "title": "Harder mock midterms",
+      "text": "The mock midterms now use new exam-style questions: scenarios, sources and two-step problems with close answer choices. You see them only in the mock, so they stay fresh."
+    },
+    {
       "id": "2026-12-04-midterm-psych",
       "date": "2026-12-04",
       "size": "major",
@@ -21,7 +34,15 @@
       "size": "major",
       "course": "apbus",
       "title": "Business midterm: Fri, Dec 11, 8–10 A.M.",
-      "text": "50 multiple choice + 2 FRQs on Unit 2. Midterm review now has a mock built the same way, with a 2-hour countdown (or 3 or 4 hours with extended time)."
+      "text": "50 multiple choice on Units 1, 2 and 3 (3.1–3.2), plus 2 FRQs on Unit 2. Midterm review now has a mock built the same way, with a 2-hour countdown (or 3 or 4 hours with extended time)."
+    },
+    {
+      "id": "2026-12-04-bus-u3",
+      "date": "2026-12-04",
+      "size": "major",
+      "course": "apbus",
+      "title": "Business Unit 3: saving and credit",
+      "text": "Topics 3.1 and 3.2 are in: lessons, quizzes and a practice test on saving, interest, credit and debt. They're on the midterm too."
     },
     {
       "id": "2026-12-04-bus-frq",
