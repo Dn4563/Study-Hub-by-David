@@ -132,7 +132,8 @@ function midData() {
   pools.forEach((p) => {
     let n = 0;
     p.groups.forEach((g) => {
-      if (n >= quota.get(p)) return;
+      /* Skip a source set that would overshoot this unit's share; smaller sets or single questions fill it. */
+      if (n >= quota.get(p) || (n && n + g.length > quota.get(p) + 1)) return;
       n += g.length;
       groups.push(
         g.map((x) => {
