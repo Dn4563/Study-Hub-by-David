@@ -133,6 +133,10 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
 
     // 2a0. Hidden "Midterm bank" sections never show in the Practice Test or count toward progress.
     ok(P.w.eval("PT.secs.every((s) => s.mode !== 'bank')") && P.w.eval("TABS.length") > 0, "midterm bank sections stay out of the Practice Test");
+    // 2a0b. Bank choices are evenly sized: the right answer is never the longest, and no wrong choice is padded out
+    // (at most 1.6x the right answer's length, or 15 characters longer for short answers).
+    const padded = P.w.eval("JSON.stringify(Object.values(UNITDATA).flatMap((d) => ((d.practice || {}).sections || []).filter((s) => s.mode === 'bank').flatMap((s) => s.questions)).filter((q) => q.type === 'mcq' && (() => { const r = q.options[q.ans].length, w = q.options.filter((o, i) => i !== q.ans).map((o) => o.length); return !(Math.max(...w) > r && Math.max(...w) <= Math.max(1.6 * r, r + 15)); })()).map((q) => q.id))");
+    ok(padded === "[]", "midterm bank choices are evenly sized " + (padded === "[]" ? "" : padded));
 
     // 2a. Decks split by groups.json: card ids and section keys are the ones from before the split, so saved
     //     progress still matches; ids stay unique; notes, chains and scenarios point at decks that exist.
