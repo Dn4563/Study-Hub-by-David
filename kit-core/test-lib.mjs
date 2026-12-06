@@ -838,8 +838,13 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
       if (hasBank) {
         ok(P.w.eval("(() => { const bankIds = new Set(); midUnits().forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.mode === 'bank' && s.questions.forEach((q) => bankIds.add(u.id + ':' + q.id)))); return PT.secs[0].qs.filter((q) => q.type === 'mcq').every((q) => bankIds.has(q.id) || !midUnits().find((u) => u.id === q.unit).id || !UNITDATA[q.unit].practice.sections.some((s) => s.mode === 'bank')); })()"), "the mock's multiple choice comes from the units' midterm banks");
       }
-      const types = P.w.eval("PT.secs[0].qs.map((q) => q.type)");
-      ok(types.lastIndexOf("mcq") < Math.max(types.indexOf("wfr"), types.indexOf("frq"), types.length), "written questions come after the multiple choice");
+      if (cfg.saq) ok(P.w.eval("PT.secs[0].qs.filter((q) => q.type === 'saq' && !q.laq).length") === cfg.saq, "the mock has " + cfg.saq + " SAQs");
+      if (cfg.laq) ok(P.w.eval("PT.secs[0].qs.filter((q) => q.laq).length") === cfg.laq, "the mock has " + cfg.laq + " LAQ");
+      ok(P.w.eval("PT.secs[0].qs.filter((q) => q.type === 'saq').every((q) => q.parts.every((p) => p.check && p.check.length) && (!q.src || PT.secs[0].sources[q.src]))"), "every SAQ and LAQ in the mock has its checklist and source");
+      const types = P.w.eval("PT.secs[0].qs.map((q) => q.laq ? 'laq' : q.type)"),
+        firstW = types.findIndex((t) => t !== "mcq");
+      ok(firstW < 0 || types.lastIndexOf("mcq") < firstW, "written questions come after the multiple choice");
+      ok(types.lastIndexOf("saq") < 0 || types.indexOf("laq") < 0 || types.lastIndexOf("saq") < types.indexOf("laq"), "SAQs come before the LAQ");
     }
     // setup: pick the first day, drop the last unit, read first, quick check on
     P.click(P.q('[data-act="midsetup"]'), "Set it up");

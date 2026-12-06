@@ -212,7 +212,9 @@ function midInfoHTML() {
     (s ? "<b>" + esc((mdDay(s) + (MIDCFG.time ? ", " + MIDCFG.time : "")).replace(/\.$/, "")) + ".</b> " + (MIDCFG.extraTime ? esc(MIDCFG.extraTime) + ". " : "") : "") +
     "<b>Format:</b> " +
     esc(MIDCFG.format || "not posted yet") +
-    ".</p>"
+    "." +
+    (MIDCFG.note ? " " + esc(MIDCFG.note) : "") +
+    "</p>"
   );
 }
 

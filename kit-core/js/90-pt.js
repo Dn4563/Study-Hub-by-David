@@ -516,12 +516,25 @@ function writtenHTML(q, s, nav, topic, sec) {
     h += '<label class="part"><span class="pl">Answer box <small>Final answers, labeled a, b, c.</small></span><textarea rows="4" data-ans="abox">' + esc(s.abox) + "</textarea></label>";
   } else
     q.parts.forEach((p) => {
-      h += '<label class="part"><span class="pl">(' + esc(p.k) + ") " + esc(p.prompt) + '</span><textarea rows="4" data-ans="' + esc(p.k) + '" placeholder="Complete sentences: topic sentence, evidence, analysis.">' + esc(s.ans[p.k] || "") + "</textarea></label>";
+      h +=
+        '<label class="part"><span class="pl">(' +
+        esc(p.k) +
+        ") " +
+        esc(p.prompt) +
+        '</span><textarea rows="' +
+        (q.laq ? 5 : 4) +
+        '" data-ans="' +
+        esc(p.k) +
+        '" placeholder="' +
+        esc(p.ph || "Complete sentences: topic sentence, evidence, analysis.") +
+        '">' +
+        esc(s.ans[p.k] || "") +
+        "</textarea></label>";
     });
   h += '<div class="qnav"><button class="btn" data-act="ptcheck"' + (s.revealed ? " disabled" : "") + ">Check Answer</button>" + nav + "</div>";
   if (!isTyped(q) && typeof gemAskHTML === "function") h += gemAskHTML();
   if (!s.revealed) return h;
-  h += '<div class="model"><h4>' + (q.type === "saq" ? "Model answers" : "Worked solution") + "</h4>";
+  h += '<div class="model"><h4>' + (q.laq ? "Model essay, part by part" : q.type === "saq" ? "Model answers" : "Worked solution") + "</h4>";
   q.parts.forEach((p) => {
     h += '<div class="mpart"><p class="mk-q"><b>(' + esc(p.k) + ")</b> " + esc(p.prompt) + (p.skill ? ' <span class="skill">' + esc(p.skill) + "</span>" : "") + "</p>";
     if (p.tea)
@@ -617,7 +630,7 @@ function ptSectionHTML() {
       )
       .join("") +
     "</div>";
-  h += '<p class="qtitle">Question ' + (hd.cur + 1) + " of " + ids.length + ", " + TYPE_NAME[q.type] + "</p>";
+  h += '<p class="qtitle">Question ' + (hd.cur + 1) + " of " + ids.length + ", " + (q.laq ? "Long essay" : TYPE_NAME[q.type]) + "</p>";
   h += srcHTML(q.src ? sec.sources[q.src] : null);
   const nav =
     '<button class="btn sec" data-act="ptprev"' +

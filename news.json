@@ -8,6 +8,30 @@
   },
   "items": [
     {
+      "id": "2026-12-06-world-u1-u4",
+      "date": "2026-12-06",
+      "size": "major",
+      "course": "apworld",
+      "title": "AP World: Units 1 and 4 added",
+      "text": "Unit 1 (The Global Tapestry) and Unit 4 topics 4.1–4.2 (ocean technology and exploration) now have lessons, flashcards, quizzes and practice, built from your class study guides and study sheets."
+    },
+    {
+      "id": "2026-12-06-world-midterm",
+      "date": "2026-12-06",
+      "size": "small",
+      "course": "apworld",
+      "title": "World mock midterm: MCQ, SAQ and LAQ",
+      "text": "The mock midterm now covers Units 1–4 with about 20 multiple choice, 2 short answers and 1 long essay (LAQ), and every unit has an LAQ to practice. Your teacher confirms the format Monday."
+    },
+    {
+      "id": "2026-12-06-chem-midterm",
+      "date": "2026-12-06",
+      "size": "small",
+      "course": "chem",
+      "title": "Chem midterm covers Chapters 1–7",
+      "text": "The kit has Chapters 3–5 so far; Chapters 1, 2, 6 and 7 come when their notes are added. The mock stays a 40-question practice until the format is known."
+    },
+    {
       "id": "2026-12-04-harder-mocks",
       "date": "2026-12-04",
       "size": "small",

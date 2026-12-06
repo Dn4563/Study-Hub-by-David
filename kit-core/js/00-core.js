@@ -34,7 +34,7 @@ const ICON = {
 };
 
 /* Midterm review (course.json "midterm": { "date": "YYYY-MM-DD", "time": "8–10 A.M.", "extraTime": "...", "mins": 120,
-   "format": "50 multiple choice + 1 AAQ", "mc": 50, "aaq": 1, "frq": { "n": 2, "units": ["u2"] }, "units": [...] }):
+   "format": "50 multiple choice + 1 AAQ", "mc": 50, "aaq": 1, "frq": { "n": 2, "units": ["u2"] }, "saq": 2, "laq": 1, "units": [...], "note": "shown after the format" }):
    a page at #mid built from the course's units, for courses with 2 or more units that have cards. */
 const MIDCFG = COURSE.midterm || null;
 const midUnits = () =>
@@ -187,6 +187,23 @@ function midData() {
         written.push(c);
       });
   }
+  /* AP World: short answers (SAQ) then a long essay (LAQ) from the picked units' practice, as the real exam orders them.
+     An LAQ is an "saq" with "laq": true. */
+  [["saq", false], ["laq", true]].forEach(([k, laq]) => {
+    if (!MIDCFG || !MIDCFG[k]) return;
+    const pool = [];
+    pick.forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
+    mix(pool)
+      .slice(0, MIDCFG[k])
+      .forEach((x) => {
+        const c = Object.assign({}, x.q, { id: x.u.id + ":" + x.q.id, topic: x.u.label + ": " + (laq ? "LAQ" : "SAQ"), unit: x.u.id });
+        if (x.q.src) {
+          c.src = x.u.id + ":" + x.q.src;
+          sources[c.src] = (x.s.sources || {})[x.q.src];
+        }
+        written.push(c);
+      });
+  });
   const all = qs.concat(written);
   const fmt = MIDCFG && MIDCFG.format;
   if (all.length)
