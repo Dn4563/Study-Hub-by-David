@@ -9,6 +9,14 @@
   },
   "items": [
     {
+      "id": "2026-12-07-hebrew-fix",
+      "date": "2026-12-07",
+      "size": "small",
+      "course": "hebrew",
+      "title": "Hebrew: clearer feedback and a fuller cheat sheet",
+      "text": "Explanations that mix Hebrew and English now read in the right order. The Unit 7 cheat sheet adds the numbers table, Watch out notes, verb forms, describing words and telling time, and prints on one page."
+    },
+    {
       "id": "2026-12-07-hebrew-kit",
       "date": "2026-12-07",
       "size": "major",
