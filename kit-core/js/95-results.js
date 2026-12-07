@@ -73,7 +73,7 @@ function resHTML(group) {
       qn++;
       ok += f;
       if (f0 !== null) done++;
-      const T = (byType[(q.laq ? "Long essay" : TYPE_NAME[q.type])] = byType[(q.laq ? "Long essay" : TYPE_NAME[q.type])] || { ok: 0, tot: 0, n: 0, q: 0 });
+      const T = (byType[(q.laq ? q.label || "Long essay" : TYPE_NAME[q.type])] = byType[(q.laq ? q.label || "Long essay" : TYPE_NAME[q.type])] || { ok: 0, tot: 0, n: 0, q: 0 });
       T.tot += w;
       T.q++;
       T.ok += f;
@@ -167,7 +167,7 @@ function resHTML(group) {
       "</b> " +
       esc(r.x.sec.name) +
       ", " +
-      esc((r.q.laq ? "Long essay" : TYPE_NAME[r.q.type])) +
+      esc((r.q.laq ? r.q.label || "Long essay" : TYPE_NAME[r.q.type])) +
       ' <span class="skill">' +
       esc(topicOf(r.q)) +
       "</span><br>" +

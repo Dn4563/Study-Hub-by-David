@@ -609,9 +609,9 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
         writeJSON(k, Object.assign({}, s0, { trouble: { [cards[0].id]: 5 }, known: {}, recallSeen: {} }));
         const picks = []; for (let i = 0; i < 60; i++) { const p = pickRecall(); picks.push(p.u + ":" + p.id); }
         let repeat = 0; picks.forEach((id, i) => { if (picks.slice(Math.max(0, i - 10), i).indexOf(id) >= 0) repeat++; });
-        writeJSON(k, s0); return { repeat, distinct: new Set(picks).size, hot: picks.filter((id) => id === u.id + ":" + cards[0].id).length }; })()`);
+        writeJSON(k, s0); return { repeat, distinct: new Set(picks).size, all: earlierUnits().reduce((n, x) => n + unitCards(x).length, 0), hot: picks.filter((id) => id === u.id + ":" + cards[0].id).length }; })()`);
       ok(rr.repeat === 0, "recall never repeats a term within 10 picks (" + rr.repeat + " repeats)");
-      ok(rr.distinct >= 40, "recall spreads across many terms (" + rr.distinct + " different in 60)");
+      ok(rr.distinct >= Math.min(40, rr.all - 2), "recall spreads across many terms (" + rr.distinct + " different in 60, of " + rr.all + ")");
       assertNoErrors(unit + " recall");
     }
 
@@ -821,7 +821,9 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     ok(mu.length > 1, "midterm covers 2+ units");
     ok(P.w.eval("ALL.every((c) => c.unit && c.oid && c.id === c.unit + ':' + c.oid) && new Set(ALL.map((c) => c.id)).size === ALL.length"), "midterm card ids are unit-prefixed and unique");
     const mock0 = P.w.eval("PT.secs[0].qs.map((q) => q.id)");
-    ok(mock0.length >= Math.min(40, 10) && mu.every((u) => mock0.some((id) => id.startsWith(u + ":")) || !P.w.eval("UNITDATA[" + JSON.stringify(u) + "].practice.sections.some((s) => s.questions.some((q) => q.type === 'mcq'))")), "mock midterm draws from every unit with multiple choice");
+    if (P.w.eval("MIDCFG.mc === 0"))
+      ok(P.w.eval("(() => { const qs = PT.secs[0].qs, ks = MIDCFG.laqKinds || []; return qs.length === (ks.length || MIDCFG.laq || 0) && qs.every((q) => q.laq) && ks.every((k) => qs.some((q) => q.kind === k)); })()"), "essay-only mock: one prompt of each kind, no multiple choice");
+    else ok(mock0.length >= Math.min(40, 10) && mu.every((u) => mock0.some((id) => id.startsWith(u + ":")) || !P.w.eval("UNITDATA[" + JSON.stringify(u) + "].practice.sections.some((s) => s.questions.some((q) => q.type === 'mcq'))")), "mock midterm draws from every unit with multiple choice");
     ok(P.w.eval("PT.secs[0].qs.every((q) => !q.src || PT.secs[0].sources[q.src])"), "mock questions keep their sources");
     {
       const cfg = P.w.eval("MIDCFG"),
@@ -861,7 +863,8 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     P.click(P.q('#modalhost [data-act="mnext"]'), "next");
     ok(/Your midterm review/.test(P.q("#modalhost").textContent), "setup ends on a summary");
     P.click(P.q('#modalhost [data-act="mnext"]'), "save");
-    ok(!P.w.eval("PT.secs[0].qs.some((q) => q.unit === " + JSON.stringify(drop) + ")"), "the mock leaves out a unit that isn't on the midterm");
+    if (P.w.eval("MIDCFG.mc === 0")) ok(P.w.eval("PT.secs[0].qs.length") === P.w.eval("(MIDCFG.laqKinds || []).length || MIDCFG.laq"), "an essay-only mock keeps its essays when a unit is left out");
+    else ok(!P.w.eval("PT.secs[0].qs.some((q) => q.unit === " + JSON.stringify(drop) + ")"), "the mock leaves out a unit that isn't on the midterm");
     ok(P.w.eval("UI.run && UI.run.qs.length") === (mu.length - 1) * 3, "quick check: 3 questions per picked unit");
     // first answer wrong, the rest right
     const first = P.w.eval("(() => { const q = UI.run.qs[0]; return q.card ? { u: q.card.unit, oid: q.card.oid } : null; })()");
@@ -893,7 +896,7 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     P.go("exam", "Mock midterm tab");
     ok(/Mock midterm/.test(P.q("main").textContent), "mock midterm opens in the practice-test view");
     const mock1 = P.w.eval("PT.secs[0].qs.map((q) => q.id).join()");
-    P.w.eval("(() => { const s = PT.secs[0], id = s.order[0]; s.st[id].sel = s.byId[id].ai; s.st[id].checked = true; PTsave(); })()");
+    P.w.eval("(() => { const s = PT.secs[0], id = s.order[0], q = s.byId[id], st = s.st[id]; if (q.type === 'mcq') st.sel = q.ai; else { q.parts.forEach((p) => { st.ans[p.k] = 'x'; st.pm[p.k] = true; }); st.revealed = true; } st.checked = true; PTsave(); })()");
     const store = P.storage();
     P.close();
     P = open("mid", store);

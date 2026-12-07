@@ -177,6 +177,51 @@
       }
     },
     {
+      "id": "aplang",
+      "name": "AP English Language",
+      "description": "Built from the class slides, the essay handouts and rubrics, and your midterm folder: rhetorical analysis, argument and six practice essays with models.",
+      "url": "https://dn4563.github.io/AP-Lang-Study-Kit/",
+      "owner": "self",
+      "accent": "#2D5F7A",
+      "accentDark": "#8EC3DE",
+      "status": "active",
+      "units": [
+        {
+          "label": "Part 1",
+          "title": "The Rhetorical Situation",
+          "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#u1",
+          "testDate": "2026-12-14"
+        },
+        {
+          "label": "Part 2",
+          "title": "Rhetorical Choices",
+          "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#u2",
+          "testDate": "2026-12-14"
+        },
+        {
+          "label": "Part 3",
+          "title": "Argument",
+          "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#u3",
+          "testDate": "2026-12-14"
+        },
+        {
+          "label": "Part 4",
+          "title": "Writing the Essays",
+          "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#u4",
+          "testDate": "2026-12-14"
+        },
+        {
+          "label": "Part 5",
+          "title": "Vocabulary in the News",
+          "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#u5"
+        }
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/AP-Lang-Study-Kit/#mid",
+        "date": "2026-12-14"
+      }
+    },
+    {
       "id": "hebrew",
       "name": "Hebrew 10 Advanced",
       "description": "Built from the Unit 7 study guide, practice test and review, and the midterm word lists.",

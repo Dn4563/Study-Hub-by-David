@@ -99,7 +99,8 @@ function midData() {
     }
     return a;
   };
-  const N = (MIDCFG && (MIDCFG.mc || MIDCFG.mockQs)) || 40,
+  /* "mc": 0 means no multiple choice at all (AP Lang's essay-only midterm). */
+  const N = MIDCFG && MIDCFG.mc !== undefined ? MIDCFG.mc : (MIDCFG && MIDCFG.mockQs) || 40,
     groups = [],
     sources = {};
   /* Each picked unit's multiple-choice questions, in groups (questions that share a source stay together). */
@@ -153,7 +154,7 @@ function midData() {
       );
     });
   });
-  const none = pools.filter((p) => !p.n).map((p) => p.u.label);
+  const none = N ? pools.filter((p) => !p.n).map((p) => p.u.label) : [];
   const qs = [].concat(...mix(groups));
   /* Written part of the mock: AAQs from the course's free-response unit (Psych), or FRQs from the named units
      (Business). They come after the multiple choice, as on the real exam. */
@@ -191,18 +192,20 @@ function midData() {
      An LAQ is an "saq" with "laq": true. */
   [["saq", false], ["laq", true]].forEach(([k, laq]) => {
     if (!MIDCFG || !MIDCFG[k]) return;
-    const pool = [];
-    pick.forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
-    mix(pool)
-      .slice(0, MIDCFG[k])
-      .forEach((x) => {
-        const c = Object.assign({}, x.q, { id: x.u.id + ":" + x.q.id, topic: x.u.label + ": " + (laq ? "LAQ" : "SAQ"), unit: x.u.id });
-        if (x.q.src) {
-          c.src = x.u.id + ":" + x.q.src;
-          sources[c.src] = (x.s.sources || {})[x.q.src];
-        }
-        written.push(c);
-      });
+    /* "laqKinds": one essay of each kind (AP Lang: a rhetorical analysis and an argument prompt; the student picks one).
+       The essays are the whole midterm there, so they come from every midterm unit, even ones left out of the review. */
+    const kinds = laq && MIDCFG.laqKinds,
+      pool = [];
+    (kinds ? us : pick).forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
+    const drawn = kinds ? [].concat(...kinds.map((kd) => mix(pool.filter((x) => x.q.kind === kd)).slice(0, 1))) : mix(pool).slice(0, MIDCFG[k]);
+    drawn.forEach((x) => {
+      const c = Object.assign({}, x.q, { id: x.u.id + ":" + x.q.id, topic: x.u.label + ": " + (laq ? x.q.label || "LAQ" : "SAQ"), unit: x.u.id });
+      if (x.q.src) {
+        c.src = x.u.id + ":" + x.q.src;
+        sources[c.src] = (x.s.sources || {})[x.q.src];
+      }
+      written.push(c);
+    });
   });
   const all = qs.concat(written);
   const fmt = MIDCFG && MIDCFG.format;

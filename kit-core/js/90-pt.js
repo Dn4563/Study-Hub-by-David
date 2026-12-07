@@ -631,7 +631,7 @@ function ptSectionHTML() {
       )
       .join("") +
     "</div>";
-  h += '<p class="qtitle">Question ' + (hd.cur + 1) + " of " + ids.length + ", " + (q.laq ? "Long essay" : TYPE_NAME[q.type]) + "</p>";
+  h += '<p class="qtitle">Question ' + (hd.cur + 1) + " of " + ids.length + ", " + (q.laq ? q.label || "Long essay" : TYPE_NAME[q.type]) + "</p>";
   h += srcHTML(q.src ? sec.sources[q.src] : null);
   const nav =
     '<button class="btn sec" data-act="ptprev"' +

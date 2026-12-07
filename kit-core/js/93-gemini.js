@@ -311,7 +311,7 @@ async function gemGradeWritten(q, s) {
   const extra = q.type === "saq" ? "" : "\n\nSTUDENT'S WORK AREA AND ANSWER BOX (answers for all parts may be here):\n" + [s.work || "", s.abox || ""].join("\n").trim();
   const prompt =
     "You are grading a high school student's written answer for practice, fairly like a teacher would. Each part is worth 1 point. Give the point when the answer is correct and specific, even if it's worded differently from the model answer. Ignore spelling. Don't give the point for vague, wrong or missing answers." +
-    (q.laq ? "\n\nThis is an AP World History long essay question (LAQ), split into its six rubric points: thesis, context, two evidence points, reasoning and complexity. Grade each part against its own rubric point." : "") +
+    (q.gem ? "\n\n" + q.gem : q.laq ? "\n\nThis is an AP World History long essay question (LAQ), split into its six rubric points: thesis, context, two evidence points, reasoning and complexity. Grade each part against its own rubric point." : "") +
     (q.stem ? "\n\nQUESTION: " + q.stem : "") +
     (q.lead ? "\n" + q.lead : "") +
     (q.data && q.data.length ? "\nDATA: " + q.data.join(" | ") : "") +

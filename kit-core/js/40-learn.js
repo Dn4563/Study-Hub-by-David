@@ -266,6 +266,7 @@ function unitCards(u) {
 /* Weighted random pick from earlier units. Terms still in trouble there (count above 0 and not marked
    "Got it") are 3 times as likely; everything else can come up too. A term recalled in the last 10 recall
    questions or the last 2 days is skipped, so the same one doesn't keep coming back. */
+let RECALL_LAST = 0;
 const RECALL_COOLDOWN_N = 10,
   RECALL_COOLDOWN_MS = 2 * 24 * 3600 * 1000;
 function pickRecall() {
@@ -298,7 +299,9 @@ function pickRecall() {
   const u = COURSE.units.find((x) => x.id === pick.u),
     k = keyOf(u, "kit"),
     saved = readJSON(k) || {};
-  saved.recallSeen = Object.assign(saved.recallSeen || {}, { [pick.id]: now });
+  /* Stamps always increase, so two picks in the same millisecond still have an order for the last-10 cooldown. */
+  RECALL_LAST = Math.max(now, RECALL_LAST + 1);
+  saved.recallSeen = Object.assign(saved.recallSeen || {}, { [pick.id]: RECALL_LAST });
   writeJSON(k, saved);
   return pick;
 }
