@@ -670,3 +670,9 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 /* Timed mock midterm (js/78-midterm.js): no checking until it's submitted */
 body.pthold [data-act="ptcheck"], body.pthold [data-act="gemgrade"], body.pthold [data-act="gemw"], body.pthold main [data-act="ptres"] { display: none; }
 .midinfo { margin: 10px 0 0; }
+
+/* Hebrew course (course.json "lang": "he", class on <html>): each block takes its direction from its first letter,
+   so Hebrew lines read right to left and English lines stay left to right. Other kits are unchanged. */
+.he main :is(p, div, li, td, th, dd, dt, h1, h2, h3, h4, label, figcaption, .ot, .tq, summary),
+.he :is(input, textarea) { unicode-bidi: plaintext; text-align: start; }
+.he main :is(.ot, td, dd, .stem, .cterm, .term) { font-size: 1.05em; }

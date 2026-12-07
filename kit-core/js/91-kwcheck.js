@@ -12,7 +12,8 @@ const kwNorm = (t) =>
     .replace(/⁺/g, "+")
     .replace(/[⁻−–]/g, "-")
     .replace(/[’‘]/g, "'")
-    .replace(/[^a-z0-9'%.+ -]+/g, " ")
+    .replace(/[\u0591-\u05C7]/g, "")
+    .replace(/[^a-z0-9\u05D0-\u05EA'%.+ -]+/g, " ")
     .replace(/\s+/g, " ")
     .trim() +
   " ";
@@ -20,7 +21,7 @@ const kwNorm = (t) =>
 const kwHas = (t, a) => {
   const w = kwNorm(a).trim();
   if (!w) return false;
-  const re = new RegExp("(^|[^a-z0-9.])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])");
+  const re = new RegExp("(^|[^a-z0-9.\u05D0-\u05EA])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9\u05D0-\u05EA])");
   return re.test(t.replace(/\.(\s|$)/g, " "));
 };
 const hasKw = (q) => !!(q.parts && q.parts.some((p) => Array.isArray(p.check) && p.check.length));

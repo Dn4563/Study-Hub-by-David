@@ -4,9 +4,19 @@
     "chem": "Pre-AP Chemistry",
     "apworld": "AP World History",
     "apbus": "AP Business",
-    "jhist": "Jewish History Honors"
+    "jhist": "Jewish History Honors",
+    "hebrew": "Hebrew 10 Advanced"
   },
   "items": [
+    {
+      "id": "2026-12-07-hebrew-kit",
+      "date": "2026-12-07",
+      "size": "major",
+      "course": "hebrew",
+      "everyone": true,
+      "title": "New: Hebrew 10 Advanced kit",
+      "text": "Unit 7 and the midterm word list now have lessons, flashcards, quizzes, practice like the class practice test, a printable cheat sheet and a mock midterm. Hebrew reads right to left, and typed answers don't need vowels."
+    },
     {
       "id": "2026-12-06-world-u1-u4",
       "date": "2026-12-06",

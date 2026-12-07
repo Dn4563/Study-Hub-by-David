@@ -14,6 +14,7 @@ function normAns(v, formula) {
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, "")
     .replace(/\(aq\)/gi, "")
     .replace(/[*•∙.]/g, "·")
+    .replace(/[\u0591-\u05C7]/g, "")
     .replace(/\s+/g, "")
     .replace(/·$/, "");
   return formula ? t : t.toLowerCase();

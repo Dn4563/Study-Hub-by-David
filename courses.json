@@ -159,6 +159,30 @@
           "testDate": "2026-12-11"
         }
       ]
+    },
+    {
+      "id": "hebrew",
+      "name": "Hebrew 10 Advanced",
+      "description": "Built from the Unit 7 study guide, practice test and review, and the midterm word lists.",
+      "url": "https://dn4563.github.io/Hebrew-Study-Kit/",
+      "owner": "self",
+      "accent": "#1F5FA8",
+      "accentDark": "#8DB8EE",
+      "status": "active",
+      "units": [
+        {
+          "label": "Unit 7",
+          "title": "בשביל העברית 1, יחידה 7",
+          "url": "https://dn4563.github.io/Hebrew-Study-Kit/#u7",
+          "testDate": "2026-12-07"
+        },
+        {
+          "label": "Unit 8",
+          "title": "Midterm list: בשעה טובה, שעון של אמת",
+          "url": "https://dn4563.github.io/Hebrew-Study-Kit/#u8",
+          "testDate": "2026-12-07"
+        }
+      ]
     }
   ]
 }

@@ -299,6 +299,8 @@ function applyPrefs() {
   root.setAttribute("data-theme", PREFS.theme);
   root.style.fontSize = [15, 16, 17, 19, 21][PREFS.size] + "px";
   root.style.setProperty("--accent-l", COURSE.accent);
+  /* A language course (course.json "lang": "he") gets right-to-left text where a line starts in Hebrew (kit.css .he). */
+  if (COURSE.lang) root.classList.add(COURSE.lang);
   root.style.setProperty("--accent-d", COURSE.accentDark || COURSE.accent);
 }
 applyPrefs();

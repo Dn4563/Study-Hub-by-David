@@ -111,7 +111,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', '
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('sk:psych:u0:kit', '{}'); });
   await page.reload();
   await page.waitForSelector('dialog.news[open]');
-  const forPsych = news.items.filter(it => it.course === 'all' || [].concat(it.course).includes('psych'));
+  const forPsych = news.items.filter(it => it.course === 'all' || it.everyone || [].concat(it.course).includes('psych'));
   const majors = forPsych.filter(it => it.size === 'major').length;
   let all = '';
   for (let i = 0; i < 12; i++) {
@@ -123,7 +123,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', '
     if (last) break;
   }
   check(forPsych.every(it => all.includes(it.title)), "hub what's new: shows every item for Psych and the whole site");
-  check(!news.items.filter(it => it.course !== 'all' && ![].concat(it.course).includes('psych')).some(it => all.includes(it.title)), "hub what's new: leaves out courses this browser hasn't used");
+  check(!news.items.filter(it => it.course !== 'all' && !it.everyone && ![].concat(it.course).includes('psych')).some(it => all.includes(it.title)), "hub what's new: leaves out courses this browser hasn't used");
   check(majors > 0 && /Major/.test(all) && /Small/.test(all), "hub what's new: labels Major and Small");
   check(!(await page.$('dialog.news')), "hub what's new: Got it closes it");
   const seen = await page.evaluate(() => (JSON.parse(localStorage.getItem('sk:news')) || {}).seen || []);
