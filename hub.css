@@ -41,6 +41,13 @@ h1 small{display:block;font:400 1.05rem/1.4 var(--sans);color:var(--ink-2);lette
 .open{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--c)}
 .open svg{transition:transform .15s}
 .units a:hover .open svg{transform:translateX(2px)}
+/* Midterm review row: same layout as a unit row, quieter. */
+.units .mid a{grid-template-columns:1fr auto;row-gap:0;padding-top:11px;padding-bottom:11px}
+.mid .ul{grid-column:1;margin:0}
+.mid .msub{grid-column:1;color:var(--ink-2);font-size:.92rem}
+.mid .open{grid-column:2;grid-row:1/3;font-weight:500}
+.mid .ul{font-weight:500}
+.md{white-space:nowrap}
 
 footer{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .themeswitch{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;color:var(--ink-2);font:400 .85rem/1 var(--sans);cursor:pointer}

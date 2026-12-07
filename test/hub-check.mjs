@@ -27,6 +27,29 @@ const expected = data.courses.filter(c => c.status !== 'hidden').map((c, i) => (
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); };
 
+/* A course gets "midterm" in courses.json only if its kit has midterm review on: "midterm" in the kit's
+   content/course.json and 2+ units. Checked against each kit cloned next to this repo (skipped for kits not cloned). */
+{
+  const { readdirSync, existsSync } = await import('node:fs');
+  const parent = join(root, '..');
+  const byUrl = {};
+  var kitsChecked = 0;
+  for (const d of readdirSync(parent)) {
+    const f = join(parent, d, 'content', 'course.json');
+    if (existsSync(f)) byUrl[d.toLowerCase()] = JSON.parse(await readFile(f, 'utf8'));
+  }
+  for (const c of data.courses) {
+    if (c.owner !== 'self') continue;
+    const repo = (c.url.split('/').filter(Boolean).pop() || '').toLowerCase();
+    const k = byUrl[repo];
+    if (!k) continue;
+    kitsChecked++;
+    const on = !!k.midterm && (k.midterm.units || k.units.map(u => u.id)).length > 1;
+    check(on === !!c.midterm, `courses.json: ${c.id} ${on ? 'needs' : 'must not have'} "midterm" (kit's course.json midterm is ${on ? 'on' : 'off'})`);
+    if (on && c.midterm) check(c.midterm.date === k.midterm.date && c.midterm.url === c.url + '#mid', `courses.json: ${c.id} midterm should be { url: ${c.url}#mid, date: ${k.midterm.date} }`);
+  }
+}
+
 const browser = await chromium.launch();
 for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', 'dark']) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: scheme });
@@ -40,7 +63,14 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', '
   const ids = await page.$$eval('.course', els => els.map(e => e.dataset.id));
   check(JSON.stringify(ids) === JSON.stringify(expected.map(c => c.id)), `${where}: courses shown ${ids} != courses.json`);
   for (const c of expected) {
-    const hrefs = await page.$$eval(`.course[data-id="${c.id}"] .units a`, as => as.map(a => a.getAttribute('href')));
+    const hrefs = await page.$$eval(`.course[data-id="${c.id}"] .units li:not(.mid) a`, as => as.map(a => a.getAttribute('href')));
+    /* Midterm review row: only for courses with "midterm" in courses.json, last in the list, linking to the kit's #mid page. */
+    const mid = await page.$$eval(`.course[data-id="${c.id}"] .units li`, lis => lis.map(li => li.classList.contains('mid') ? { href: li.querySelector('a').getAttribute('href'), text: li.textContent.replace(/\s+/g, ' ') } : null));
+    const mids = mid.filter(Boolean);
+    if (c.midterm) {
+      check(mids.length === 1 && mid[mid.length - 1] && mids[0].href === c.midterm.url && /#mid$/.test(c.midterm.url), `${where}: ${c.id} needs one Midterm review row, last, linking to ${c.midterm.url}`);
+      check(mids[0] && /Midterm review/.test(mids[0].text) && /Mixed questions from all units/.test(mids[0].text) && /Open/.test(mids[0].text), `${where}: ${c.id} Midterm review row text: ${mids[0] && mids[0].text}`);
+    } else check(mids.length === 0, `${where}: ${c.id} has no midterm in courses.json but shows a Midterm review row`);
     check(hrefs.length === c.units.length, `${where}: ${c.id} shows ${hrefs.length} units, expected ${c.units.length}`);
     c.units.forEach((u, i) => check(hrefs[i] === (u.url || c.url), `${where}: ${c.id} ${u.label} links to ${hrefs[i]}`));
     /* Extra links (like Phineas's kit) read as one sentence: the text around each link, then the link. */
@@ -152,4 +182,4 @@ await browser.close();
 server.close();
 
 if (fails.length) { console.error('FAIL\n- ' + fails.join('\n- ')); process.exit(1); }
-console.log(`PASS: ${expected.length} courses, ${expected.reduce((n, c) => n + c.units.length, 0)} unit links, 4 viewport/theme combinations`);
+console.log(`PASS: ${expected.length} courses, ${expected.reduce((n, c) => n + c.units.length, 0)} unit links, ${expected.filter(c => c.midterm).length} midterm review rows (checked against ${kitsChecked} kits' course.json), 4 viewport/theme combinations`);

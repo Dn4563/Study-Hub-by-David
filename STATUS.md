@@ -127,6 +127,7 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
 - **Engine (Nov 13):** a practice source can now show paragraphs and a data table together (`srcHTML` in `js/90-pt.js`); synced to every kit.
 
 ## Engine features (kit-core)
+- **Hub: Midterm review rows (Dec 7):** a course in `courses.json` with `"midterm": { "url": "<kit>#mid", "date": "YYYY-MM-DD" }` gets a quieter "Midterm review" row under its units ("Mixed questions from all units" + the test date, Open ›). Set for Chem, World, Business, Psych (David's) and Hebrew; not Jewish History (one unit). `test/hub-check.mjs` checks the field against each kit's own `content/course.json` (clones next to the hub).
 - **Hebrew / right to left (Dec 7):** `"lang": "he"` in a course's `course.json` puts a class on `<html>`; kit.css then lets each line take its direction from its first letter (Hebrew right to left, English left to right). Typed answers and key-word checklists ignore Hebrew vowels (nikkud) and spaces, and checklists match Hebrew words. No effect on kits without `lang`.
 - **Learn, Quiz and Flashcards:** Learn uses lessons of 5 cards or fewer, review questions from earlier lessons, checkpoints and trouble terms. The Quiz has a timer, and every multiple-choice question has cross-off and Lock in.
 - **Section review (Learn):** when a section is split into 2+ lessons, its last lesson offers a 5-question review of the whole section (trouble terms first, Skip button). Best score per section is saved (`SAVE.secRev`) and shown in the lesson map.

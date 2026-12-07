@@ -44,7 +44,11 @@
           "after": ". Otherwise, pick a unit below.",
           "url": "https://ichbleibhier.github.io/Psych-Unit-1/Psych%20Unit%201%20Study%20Kit.html"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/AP-Psych-Study-Kit-by-David-/#mid",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "apworld",
@@ -80,7 +84,11 @@
           "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#u4",
           "testDate": "2026-12-15"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/AP-World-History-Study-Kit/#mid",
+        "date": "2026-12-15"
+      }
     },
     {
       "id": "chem",
@@ -110,7 +118,11 @@
           "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch05",
           "testDate": "2026-12-17"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#mid",
+        "date": "2026-12-17"
+      }
     },
     {
       "id": "jhist",
@@ -158,7 +170,11 @@
           "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#u3",
           "testDate": "2026-12-11"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/AP-Business-Study-Kit-by-David/#mid",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "hebrew",
@@ -182,7 +198,11 @@
           "url": "https://dn4563.github.io/Hebrew-Study-Kit/#u8",
           "testDate": "2026-12-07"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/Hebrew-Study-Kit/#mid",
+        "date": "2026-12-07"
+      }
     }
   ]
 }
