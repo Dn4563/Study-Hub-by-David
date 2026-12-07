@@ -5,9 +5,19 @@
     "apworld": "AP World History",
     "apbus": "AP Business",
     "jhist": "Jewish History Honors",
-    "hebrew": "Hebrew 10 Advanced"
+    "hebrew": "Hebrew 10 Advanced",
+    "aplang": "AP English Language"
   },
   "items": [
+    {
+      "id": "2026-12-07-aplang-kit",
+      "date": "2026-12-07",
+      "size": "major",
+      "course": "aplang",
+      "everyone": true,
+      "title": "New: AP English Language kit",
+      "text": "Lessons and flashcards on rhetoric, argument and your vocab words, six practice essays with model answers and checklists, and a mock midterm: one rhetorical analysis and one argument prompt, write the one you'd pick."
+    },
     {
       "id": "2026-12-07-bus-gaps",
       "date": "2026-12-07",
