@@ -188,7 +188,7 @@ function learnHTML() {
       (best ? ". Your best on this section: " + best.best + " of " + best.n + "." : ".") +
       (missed.length ? " Look at these again:" : " The whole section is solid.") +
       "</p>";
-    if (missed.length) h += '<ul class="missed">' + missed.map((c) => "<li><b>" + esc(c.term) + "</b> " + esc(c.def) + "</li>").join("") + "</ul>";
+    if (missed.length) h += '<ul class="missed">' + missed.map((c) => "<li><b>" + isoT(c.term) + "</b> " + esc(c.def) + "</li>").join("") + "</ul>";
     h +=
       '<div class="qnav"><button class="btn sec" data-act="srstart">Redo the section review</button>' +
       (last
@@ -210,7 +210,7 @@ function learnHTML() {
       '</p><p class="muted">right on the first try.' +
       (missed.length ? " The terms below are now trouble terms. They come back as review questions in later lessons." : " Clean lesson.") +
       "</p>";
-    if (missed.length) h += '<ul class="missed">' + missed.map((c) => "<li><b>" + esc(c.term) + "</b> " + esc(c.def) + "</li>").join("") + "</ul>";
+    if (missed.length) h += '<ul class="missed">' + missed.map((c) => "<li><b>" + isoT(c.term) + "</b> " + esc(c.def) + "</li>").join("") + "</ul>";
     if (L.scenMiss.length)
       h +=
         '<h3>Checkpoint questions to review</h3><ul class="missed">' +
@@ -219,7 +219,7 @@ function learnHTML() {
     if ((L.recallMiss || []).length)
       h +=
         '<h3>Earlier-unit questions to review</h3><ul class="missed">' +
-        L.recallMiss.map((q) => "<li><b>" + esc(q.recall.term) + "</b> (" + esc(q.recall.label) + "). " + q.explain + "</li>").join("") +
+        L.recallMiss.map((q) => "<li><b>" + isoT(q.recall.term) + "</b> (" + esc(q.recall.label) + "). " + q.explain + "</li>").join("") +
         "</ul>";
     if (allDone) h += '<aside class="watch"><b>Every lesson done</b> Take the 40-question mixed quiz on everything and retry what you miss.</aside>';
     if (hasSecReview(lesson))
@@ -321,7 +321,7 @@ function recallQ(item) {
       ask: dir === "t2d" ? "Which description best matches this term?" : "Which term matches this description?",
       prompt: dir === "t2d" ? "<b>" + esc(card.term) + "</b>" : esc(card.def),
       options: shuf([{ t: card[field], ok: true }].concat(ds.map((c) => ({ t: c[field], ok: false, why: dir === "t2d" ? 'That describes "' + c.term + '".' : '"' + c.term + '" means: ' + c.def })))),
-      explain: "<b>" + esc(card.term) + "</b>: " + esc(card.def),
+      explain: "<b>" + isoT(card.term) + "</b>: " + esc(card.def),
     };
   }
   q.card = null;

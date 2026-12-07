@@ -105,7 +105,7 @@ function fcHTML() {
       '</p><p class="muted">known on the first try. ' +
       (learning ? "Still learning: " + plural(learning, "card") + "." : "Every card on the first try.") +
       "</p>" +
-      (learning ? '<ul class="missed">' + FC.learning.map((id) => "<li><b>" + esc(BYID[id].term) + "</b> " + esc(BYID[id].def) + "</li>").join("") + "</ul>" : "") +
+      (learning ? '<ul class="missed">' + FC.learning.map((id) => "<li><b>" + isoT(BYID[id].term) + "</b> " + esc(BYID[id].def) + "</li>").join("") + "</ul>" : "") +
       '<div class="qnav">' +
       (FC.hist.length ? '<button class="btn sec" data-act="fcback">Back</button>' : "") +
       '<button class="btn sec" data-act="fcagain">Restart</button>' +

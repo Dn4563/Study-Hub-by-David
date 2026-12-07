@@ -72,7 +72,7 @@ function askQ(card, a) {
     ask: "Apply it",
     prompt: esc(a.q),
     options: shuf([{ t: a.right, ok: true }].concat(a.wrong.map((w) => ({ t: w[0], ok: false, why: w[1] })))),
-    explain: (a.exp ? esc(a.exp) + "<br>" : "") + "<b>" + esc(card.term) + "</b>: " + esc(card.def) + hookLine(card),
+    explain: (a.exp ? esc(a.exp) + "<br>" : "") + "<b>" + isoT(card.term) + "</b>: " + esc(card.def) + hookLine(card),
   };
 }
 function mcQ(card, dir, nopt) {
@@ -102,7 +102,7 @@ function mcQ(card, dir, nopt) {
     ask: dir === "t2d" ? "Which description best matches this term?" : "Which term matches this description?",
     prompt: dir === "t2d" ? "<b>" + esc(card.term) + "</b>" : esc(shownDef(card)),
     options: opts,
-    explain: "<b>" + esc(card.term) + "</b>: " + esc(card.def) + hookLine(card),
+    explain: "<b>" + isoT(card.term) + "</b>: " + esc(card.def) + hookLine(card),
   };
 }
 function tfQ(card) {
@@ -123,7 +123,7 @@ function tfQ(card) {
       { t: "True", ok: isTrue },
       { t: "False", ok: !isTrue },
     ],
-    explain: (isTrue ? "True. " : "False. That definition belongs to <b>" + esc(other.term) + "</b>. ") + "<b>" + esc(card.term) + "</b>: " + esc(card.def),
+    explain: (isTrue ? "True. " : "False. That definition belongs to <b>" + isoT(other.term) + "</b>. ") + "<b>" + isoT(card.term) + "</b>: " + esc(card.def),
   };
 }
 function scQ(s, ask) {
@@ -136,6 +136,10 @@ function scQ(s, ask) {
     explain: esc(s.exp),
   };
 }
+/* A term set into an English line, kept apart (Unicode right-to-left isolate) in a language course, so a Hebrew
+   term at the start of "term: definition" doesn't turn the whole line right to left. The left-to-right mark in front
+   is needed because after a <br> Chrome ignores the isolate when it picks the line's direction. */
+const isoT = (t) => (COURSE.lang && /[\u0590-\u05FF]/.test(t) && !/[A-Za-z]/.test(t) ? "\u200E\u2067" + esc(t) + "\u2069" : esc(t));
 const hookLine = (c) => (SAVE.settings.hooks && c.hook ? '<span class="hook"><b>Hook</b> ' + esc(c.hook) + "</span>" : "");
 const fresh = (q) => (q.kind === "mc" ? mcQ(q.card, q.dir, q.options.length) : q.kind === "tf" ? tfQ(q.card) : Object.assign({}, q, { elim: [] }));
 /* A missed term comes back re-rolled: 35% chance it flips direction, always with reshuffled options. */
