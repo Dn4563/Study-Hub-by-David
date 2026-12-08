@@ -192,12 +192,31 @@ function midData() {
      An LAQ is an "saq" with "laq": true. */
   [["saq", false], ["laq", true]].forEach(([k, laq]) => {
     if (!MIDCFG || !MIDCFG[k]) return;
-    /* "laqKinds": one essay of each kind (AP Lang: a rhetorical analysis and an argument prompt; the student picks one).
-       The essays are the whole midterm there, so they come from every midterm unit, even ones left out of the review. */
-    const kinds = laq && MIDCFG.laqKinds,
-      pool = [];
-    (kinds ? us : pick).forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
-    const drawn = kinds ? [].concat(...kinds.map((kd) => mix(pool.filter((x) => x.q.kind === kd)).slice(0, 1))) : mix(pool).slice(0, MIDCFG[k]);
+    /* "laqKinds" / "saqKinds": one question of each listed kind, no repeats (a kind can be listed twice).
+       AP Lang: ["ra", "arg"], a rhetorical analysis and an argument prompt; the student writes one.
+       AP World: SAQs ["src", "nosrc"] (one with a source, one without; an SAQ's kind is "src" when it has a source),
+       LAQs ["guide", "guide"] (two of the teacher's four study-guide prompts).
+       A kind with nothing in the units picked for the review falls back to every midterm unit, so the mock keeps its shape. */
+    const kinds = MIDCFG[k + "Kinds"],
+      kindOf = (q) => q.kind || (laq ? "" : q.src ? "src" : "nosrc"),
+      poolOf = (units) => {
+        const pool = [];
+        units.forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
+        return pool;
+      };
+    let drawn;
+    if (kinds) {
+      const used = {};
+      drawn = kinds
+        .map((kd) => {
+          const ok = (x) => kindOf(x.q) === kd && !used[x.u.id + ":" + x.q.id];
+          let c = mix(poolOf(pick).filter(ok));
+          if (!c.length) c = mix(poolOf(us).filter(ok));
+          if (c[0]) used[c[0].u.id + ":" + c[0].q.id] = 1;
+          return c[0];
+        })
+        .filter(Boolean);
+    } else drawn = mix(poolOf(pick)).slice(0, MIDCFG[k]);
     drawn.forEach((x) => {
       const c = Object.assign({}, x.q, { id: x.u.id + ":" + x.q.id, topic: x.u.label + ": " + (laq ? x.q.label || "LAQ" : "SAQ"), unit: x.u.id });
       if (x.q.src) {

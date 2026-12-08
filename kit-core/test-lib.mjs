@@ -823,6 +823,14 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     const mock0 = P.w.eval("PT.secs[0].qs.map((q) => q.id)");
     if (P.w.eval("MIDCFG.mc === 0"))
       ok(P.w.eval("(() => { const qs = PT.secs[0].qs, ks = MIDCFG.laqKinds || []; return qs.length === (ks.length || MIDCFG.laq || 0) && qs.every((q) => q.laq) && ks.every((k) => qs.some((q) => q.kind === k)); })()"), "essay-only mock: one prompt of each kind, no multiple choice");
+    if (P.w.eval("!!(MIDCFG.saqKinds || MIDCFG.laqKinds)"))
+      ok(
+        P.w.eval(`(() => { const qs = PT.secs[0].qs, ids = qs.map((q) => q.id), kind = (q) => q.kind || (q.laq ? "" : q.src ? "src" : "nosrc");
+          const fits = (laq, ks) => { if (!ks) return true; const got = qs.filter((q) => q.type === "saq" && !!q.laq === laq).map(kind).sort();
+            return got.join() === ks.slice().sort().join(); };
+          return new Set(ids).size === ids.length && fits(false, MIDCFG.saqKinds) && fits(true, MIDCFG.laqKinds); })()`),
+        "mock draws one written question per listed kind (saqKinds / laqKinds), none repeated",
+      );
     else ok(mock0.length >= Math.min(40, 10) && mu.every((u) => mock0.some((id) => id.startsWith(u + ":")) || !P.w.eval("UNITDATA[" + JSON.stringify(u) + "].practice.sections.some((s) => s.questions.some((q) => q.type === 'mcq'))")), "mock midterm draws from every unit with multiple choice");
     ok(P.w.eval("PT.secs[0].qs.every((q) => !q.src || PT.secs[0].sources[q.src])"), "mock questions keep their sources");
     {
