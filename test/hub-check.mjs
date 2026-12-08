@@ -152,7 +152,13 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ['light', '
     await next.click();
     if (last) break;
   }
-  check(forPsych.every(it => all.includes(it.title)), "hub what's new: shows every item for Psych and the whole site");
+  /* Same order and caps as hub.js: up to 4 major items get their own step, the rest is one list of the newest 10. */
+  const newest = (a, b) => String(b.date).localeCompare(String(a.date));
+  const pm = forPsych.filter(it => it.size === 'major').sort(newest);
+  const rest = pm.slice(4).concat(forPsych.filter(it => it.size !== 'major')).sort(newest);
+  const shownTitles = pm.slice(0, 4).concat(rest.slice(0, 10)).map(it => it.title);
+  check(shownTitles.every(t => all.includes(t)), "hub what's new: shows the newest items for Psych and the whole site");
+  check(rest.length <= 10 || all.includes(`And ${rest.length - 10} earlier change`), "hub what's new: says how many older changes are left out");
   check(!news.items.filter(it => it.course !== 'all' && !it.everyone && ![].concat(it.course).includes('psych')).some(it => all.includes(it.title)), "hub what's new: leaves out courses this browser hasn't used");
   check(majors > 0 && /Major/.test(all) && /Small/.test(all), "hub what's new: labels Major and Small");
   check(!(await page.$('dialog.news')), "hub what's new: Got it closes it");
