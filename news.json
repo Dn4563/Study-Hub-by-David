@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-08-pen-marks",
+   "date": "2026-12-08",
+   "size": "small",
+   "course": "all",
+   "title": "Answers marked like a real test",
+   "text": "Checked answers now get a red-pen ring or a tick, and your score is circled like a graded paper. Your own picks show in pencil grey."
+  },
+  {
    "id": "2026-12-08-design-fixes",
    "date": "2026-12-08",
    "size": "small",

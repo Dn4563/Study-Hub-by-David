@@ -25,3 +25,5 @@
   }
 }
 :root { --accent-wash: color-mix(in srgb, var(--accent) 10%, var(--sheet)); }
+/* Exam paper: the student marks in pencil (ink grey), the teacher grades in red pen. Course color stays on tabs and links. */
+:root { --pencil: var(--ink); --pencil-wash: var(--sunk); --pen: var(--bad); --on-pencil: var(--sheet); }

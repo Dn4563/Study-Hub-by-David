@@ -90,15 +90,15 @@ function resHTML(group) {
   if (!done) return h + '<p class="muted">Nothing checked yet. Work through this exam, press Check Answer (or self-mark written answers), then come back. Each exam is scored on its own.</p></section>';
   const pct = Math.round((ok / tot) * 100);
   h +=
-    '<div class="fb' +
-    (pct >= 85 ? " ok" : pct < 60 ? " bad" : "") +
-    '"><p class="big">' +
+    '<div class="grade' +
+    (pct >= 85 ? " ok" : "") +
+    '"><p class="scorebig">' +
     fmt1(ok) +
     " of " +
     tot +
-    " points (" +
+    '</p><p class="gnote">' +
     pct +
-    "%)</p><p>Partial credit counts." +
+    "% of the points</p><p class=\"muted\">Partial credit counts." +
     (done < qn ? " " + plural(qn - done, "question") + " not answered or self-marked yet, worth 0 points." : "") +
     " " +
     (pct >= 85 ? "Strong. Review the few misses below." : pct >= 70 ? "Solid, but the topics below still need work." : "Not there yet. Use the study list below, then retake this exam.") +
