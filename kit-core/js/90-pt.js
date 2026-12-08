@@ -404,7 +404,7 @@ function wfrHTML(q, s, nav, topic, sec) {
       if (r)
         h +=
           '<ul class="wchecks">' +
-          r.checks.map((c) => '<li class="' + (c.ok ? "ok" : "no") + '"><span aria-hidden="true">' + (c.ok ? "✓" : "✗") + "</span> " + esc(c.text) + "</li>").join("") +
+          r.checks.map((c) => '<li class="' + (c.ok ? "ok" : "no") + '"><span aria-hidden="true">' + (c.ok ? ICON.ok : ICON.x) + "</span> " + esc(c.text) + "</li>").join("") +
           "</ul>" +
           r.tips.map((t) => '<p class="wtip"><b>Tip:</b> ' + esc(t) + "</p>").join("");
       if (r && r.pts < r.max && meta.mistake) h += '<p class="wtip"><b>Common mistake:</b> ' + esc(meta.mistake) + "</p>";

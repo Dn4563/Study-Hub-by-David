@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-08-design-fixes",
+   "date": "2026-12-08",
+   "size": "small",
+   "course": "all",
+   "title": "Tidier layout on phones",
+   "text": "Every section tab now fits on a phone screen, chapter descriptions use the full width, and the hub's course tabs line up."
+  },
+  {
    "id": "2026-12-08-precalc-harder",
    "date": "2026-12-08",
    "size": "small",

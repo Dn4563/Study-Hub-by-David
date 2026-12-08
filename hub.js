@@ -124,7 +124,7 @@ function newsDialog(N, steps, onEnd) {
   let i = 0, ended = false;
   const end = () => { if (ended) return; ended = true; if (dlg.open) dlg.close(); dlg.remove(); if (onEnd) onEnd(); };
   const draw = () => {
-    dlg.innerHTML = `<div class="ntop">${steps.length > 1 ? `<span class="ndots" role="img" aria-label="Step ${i + 1} of ${steps.length}">${steps.map((s, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span>` : '<span></span>'}<button class="nx" type="button" data-n="x" aria-label="Close">✕</button></div>${steps[i]}
+    dlg.innerHTML = `<div class="ntop">${steps.length > 1 ? `<span class="ndots" role="img" aria-label="Step ${i + 1} of ${steps.length}">${steps.map((s, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span>` : '<span></span>'}<button class="nx" type="button" data-n="x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${steps[i]}
       <div class="nfoot"><button type="button" class="nb ghost" data-n="back"${i ? '' : ' disabled'}>Back</button><button type="button" class="nb" data-n="next">${i < steps.length - 1 ? 'Next' : 'Got it'}</button></div>`;
     dlg.querySelector('[data-n="next"]').focus();
   };

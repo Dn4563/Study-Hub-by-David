@@ -52,7 +52,7 @@ function kwHTML(s, p) {
     '<div class="kwbox"><p class="kwh">' +
     (r.ok ? "The checker found every key idea." : r.blank ? "No answer written for this part." : "The checker is missing something:") +
     '</p><ul class="wchecks">' +
-    r.checks.map((c) => '<li class="' + (c.ok ? "ok" : "no") + '"><span aria-hidden="true">' + (c.ok ? "✓" : "✗") + "</span> " + esc(c.text) + "</li>").join("") +
+    r.checks.map((c) => '<li class="' + (c.ok ? "ok" : "no") + '"><span aria-hidden="true">' + (c.ok ? ICON.ok : ICON.x) + "</span> " + esc(c.text) + "</li>").join("") +
     '</ul><p class="hint">It only looks for key words, so if you said it another way, use I got it below.</p></div>'
   );
 }

@@ -58,7 +58,7 @@ function fcCardHTML(c) {
     '<div class="fctools"><button class="btn ghost small" data-act="fcstar" aria-pressed="' +
     starred +
     '">' +
-    (starred ? "★ Starred" : "☆ Star") +
+    (starred ? ICON.starOn + "Starred" : ICON.star + "Star") +
     "</button></div>" +
     '<button class="fcard" data-act="fcflip" aria-label="Flip card">' +
     (showTerm ? '<span class="fterm">' + esc(c.term) + "</span>" : '<span class="fdef">' + esc(c.def) + "</span>" + hookLine(c)) +
@@ -71,7 +71,7 @@ function fcHTML() {
   let h = "";
   const empty =
     '<section class="panel"><p class="big">Nothing in this pool.</p><p class="muted">' +
-    (SAVE.settings.fcPool === "starred" ? "Star cards with the ☆ button, or switch the pool to All." : "Switch the pool to All to review everything, or pick another deck.") +
+    (SAVE.settings.fcPool === "starred" ? "Star cards with the Star button, or switch the pool to All." : "Switch the pool to All to review everything, or pick another deck.") +
     '</p><button class="btn" data-act="fcagain">Start again</button></section>';
   if (fcBrowse()) {
     if (!FC.list.length) return h + empty;
