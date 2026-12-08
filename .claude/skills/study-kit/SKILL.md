@@ -30,6 +30,9 @@ The rules in each kit's `CLAUDE.md` still apply; this file collects what keeps h
 ## Hub `courses.json`
 One entry per course; units list `url` ending in `#<unitId>` and `testDate` when David sends test material. A course appears only once its first unit is built. Midterm row: `"midterm": {"url": "<kit url>#mid", "date": "YYYY-MM-DD"}`; `hub-check.mjs` compares it with the kit's own `course.json` (clones must sit next to the hub).
 
+## Midterm length
+Every midterm is 2 hours (`"mins": 120`), 3 with 50% extra time, 4 with 100% (David, Dec 8). Never use 90 minutes.
+
 ## Questions (short version; full list in reference/questions.md)
 - Hard, exam-style; wrong choices are real mistakes/misconceptions, each with a `why`.
 - Right answer never the longest; choices similar length (longest wrong ≤ ~1.6× the right one in midterm banks). The build/test fails otherwise.

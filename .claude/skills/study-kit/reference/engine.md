@@ -8,7 +8,7 @@
 ## `content/course.json`
 - Course: `id`, `name`, `tagline`, `hub`, `accent`, `accentDark`, `examTab`, optional `lang: "he"`.
 - Unit: `id`, `dir`, `label`, `title`, `blurb`, `learnMix: true` (always), `recall: true` (every unit after the first), optional `legacyKeys`.
-- `midterm`: `date`, `time`, `extraTime`, `mins`, `format`, `note`, `verify`, `units` (default all), `mc` (MC count; 0 = none), `mcPer {unitId: n}`, `saq`, `laq`, `saqKinds`/`laqKinds` (one written question per listed `kind`, no repeats), `aaq` (Psych), `frq {n, units}`. MC comes from each unit's hidden `bank.json` ("Midterm bank", `mode: "bank"`) when present, else all practice.
+- `midterm`: `date`, `time`, `extraTime`, `mins`, `format`, `note`, `verify`, `units` (default all), `mc` (MC count; 0 = none), `mcPer {unitId: n}`, `saq`, `laq`, `saqKinds`/`laqKinds` (one written question per listed `kind`, no repeats), `aaq` (Psych), `frq {n, units, self}` (`self: true` = show-your-work problems self-marked against a worked solution, no checklist needed; Pre-Calc). MC comes from each unit's hidden `bank.json` ("Midterm bank", `mode: "bank"`) when present, else all practice.
 
 ## Unit folder `content/<dir>/`
 - `cards.md`: `# Deck N: name`, `> intro`, `## Section`, `> section intro`, table `| Term | Definition | Hook |`.

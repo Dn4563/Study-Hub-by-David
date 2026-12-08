@@ -11,6 +11,31 @@
  },
  "items": [
   {
+   "id": "2026-12-08-precalc-kit",
+   "date": "2026-12-08",
+   "size": "major",
+   "course": "precalc",
+   "everyone": true,
+   "title": "New: Pre-Calculus Honors kit",
+   "text": "Units 1 to 4 with a plain explanation and worked example for every rule, show-your-work problems with full solutions, a printable formula sheet, and a 2-hour mock midterm: 25 questions each from Units 1 to 3, 10 from Unit 4, and 3 show-your-work problems."
+  },
+  {
+   "id": "2026-12-08-jhist-midterm",
+   "date": "2026-12-08",
+   "size": "major",
+   "course": "jhist",
+   "title": "Jewish History: Unit 2 and midterm review",
+   "text": "Unit 2, Becoming a Nation, is in the kit, and the midterm review has a 2-hour mock: 45 multiple choice and 10 hard short answers with model answers and checklists."
+  },
+  {
+   "id": "2026-12-08-gemini-visible",
+   "date": "2026-12-08",
+   "size": "small",
+   "course": "all",
+   "title": "Easier to turn on AI grading",
+   "text": "Written answers show a Grade with Gemini button, greyed out until you add your own free key, with a pop-up that walks you through it. The header shows whether AI grading is on."
+  },
+  {
    "id": "2026-12-08-world-midterm",
    "date": "2026-12-08",
    "size": "major",
