@@ -34,6 +34,9 @@ One entry per course; units list `url` ending in `#<unitId>` and `testDate` when
 Every midterm is 2 hours (`"mins": 120`), 3 with 50% extra time, 4 with 100% (David, Dec 8). Never use 90 minutes.
 AP Lang's midterm is 2 hours too: about 60 stimulus-based MC (passage sets: reading on public-domain speeches, writing on drafts written for the kit; the count is David's estimate, VERIFY) then ONE essay the student chooses (rhetorical analysis or argument). Mock: `mc` 60 with `mcPer` so whole sets fit, then `laqKinds ["ra","arg"]`. Fiveable's printable is a style reference only.
 
+## Cheat sheets (same shape in every kit)
+`guide.json` → `"cheat"` (Psych: `content/<unit>/cheat.json`), written by `scripts/cheat-src/cheat.py` where the kit has one. Build it from the teacher's study guide and David's own docs, never from the card list: Big ideas, Must-know terms ("Term: meaning", the term prints bold), Comparisons (table), Cause and effect, Formulas or rules, Common traps; one printable page per unit. The midterm page is automatic: a "format and scope" page from `course.json` `midterm` (date, time, length, format, units + `scope`), then each midterm unit's sheet on its own page.
+
 ## Questions (short version; full list in reference/questions.md)
 - Hard, exam-style; wrong choices are real mistakes/misconceptions, each with a `why`.
 - Right answer never the longest; choices similar length (longest wrong ≤ ~1.6× the right one in midterm banks). The build/test fails otherwise.

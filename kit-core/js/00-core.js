@@ -56,7 +56,8 @@ const UNIT = (() => {
 const midSecs = (u) => {
   const all = (UNITDATA[u.id].practice && UNITDATA[u.id].practice.sections) || [],
     bank = all.filter((s) => s.mode === "bank");
-  return bank.length ? bank : all;
+  /* "pool": "all" draws from every multiple-choice question in the unit (Business: 90 questions from two units). */
+  return bank.length && !(MIDCFG && MIDCFG.pool === "all") ? bank : all;
 };
 function midData() {
   let M = {};
@@ -87,6 +88,22 @@ function midData() {
     });
     (src.sq || []).forEach((s) => data.sq.push(Object.assign({}, s, { deck: u.id + ":" + s.deck, unit: u.id })));
   });
+  /* Midterm cheat sheet: a format-and-scope page (the "cheat" blocks in course.json "midterm"), then each unit's
+     cheat sheet on its own page. "cheatUnits" can drop units whose cheat sheet isn't wanted. */
+  data.cheat = [];
+  if (MIDCFG) {
+    const fmt = [];
+    if (MIDCFG.date) fmt.push("When: " + new Date(MIDCFG.date + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + (MIDCFG.time ? ", " + MIDCFG.time : ""));
+    if (MIDCFG.mins) fmt.push("Length: " + (MIDCFG.mins % 60 ? MIDCFG.mins + " minutes" : MIDCFG.mins / 60 + (MIDCFG.mins === 60 ? " hour" : " hours")) + (MIDCFG.extraTime ? " (" + MIDCFG.extraTime + ")" : ""));
+    if (MIDCFG.format) fmt.push("Format: " + MIDCFG.format);
+    fmt.push("Covers: " + (MIDCFG.scope || us.map((u) => u.label + " (" + u.title + ")").join(", ")));
+    data.cheat.push({ page: "The midterm: format and scope", title: "Format", kind: "list", items: fmt });
+    (MIDCFG.cheat || []).forEach((b) => data.cheat.push(b));
+    us.forEach((u) => {
+      if (MIDCFG.cheatUnits && MIDCFG.cheatUnits.indexOf(u.id) < 0) return;
+      (UNITDATA[u.id].cheat || []).forEach((b, i) => data.cheat.push(Object.assign({}, b, i ? {} : { page: u.label + ": " + u.title })));
+    });
+  }
   let seed = (M.seed || 1) >>> 0;
   const rnd = () => {
     seed = (seed + 0x6d2b79f5) >>> 0;
@@ -145,7 +162,8 @@ function midData() {
     let n = 0;
     p.groups.forEach((g) => {
       /* Skip a source set that would overshoot this unit's share; smaller sets or single questions fill it. */
-      if (n >= quota.get(p) || (n && n + g.length > quota.get(p) + 1)) return;
+      /* With exact "mcPer" counts (a real exam's number), never overshoot. */
+      if (n >= quota.get(p) || (n && n + g.length > quota.get(p) + (MIDCFG && MIDCFG.mcPer ? 0 : 1))) return;
       n += g.length;
       groups.push(
         g.map((x) => {

@@ -80,15 +80,31 @@ ACT.gknow = (t) => {
   window.scrollTo(0, y);
 };
 
+/* Cheat sheet blocks: { title, kind: "list", items } or { title, rows } (a table). A block with "page" starts a new
+   printed page with that heading (the midterm page: format and scope, then one page per unit). */
+/* "Term: meaning" lines get the term in bold, so a printed page scans fast. */
+function cheatLine(t) {
+  const i = t.indexOf(": ");
+  return i > 0 && i < 48 && t[i - 1] !== " " && t.slice(0, i).indexOf("=") < 0 ? "<b>" + esc(t.slice(0, i)) + "</b>: " + esc(t.slice(i + 2)) : esc(t);
+}
 function cheatHTML() {
-  let h = '<section class="panel cheat"><div class="rtop"><h2>One-page cheat sheet</h2><button class="btn sec noprint" data-act="cheatprint">' + ICON.print + "Print</button></div><div class=\"cgrid\">";
+  const pages = [];
   D.cheat.forEach((b) => {
-    h += '<section class="cblock"><h3>' + esc(b.title) + "</h3>";
-    if (b.kind === "list") h += "<ul>" + b.items.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
-    else h += tableHTML({ rows: b.rows });
-    h += "</section>";
+    if (b.page || !pages.length) pages.push({ title: b.page || "", blocks: [] });
+    pages[pages.length - 1].blocks.push(b);
   });
-  return h + "</div></section>";
+  let h = '<section class="panel cheat"><div class="rtop"><h2>' + (UNIT.mid ? "Midterm cheat sheet" : "One-page cheat sheet") + '</h2><button class="btn sec noprint" data-act="cheatprint">' + ICON.print + "Print</button></div>";
+  pages.forEach((pg) => {
+    h += '<section class="cpage">' + (pg.title ? '<h3 class="cpt">' + esc(pg.title) + "</h3>" : "") + '<div class="cgrid">';
+    pg.blocks.forEach((b) => {
+      h += '<section class="cblock"><h3>' + esc(b.title) + "</h3>";
+      if (b.kind === "list") h += "<ul>" + b.items.map((t) => "<li>" + cheatLine(t) + "</li>").join("") + "</ul>";
+      else h += tableHTML({ rows: b.rows });
+      h += "</section>";
+    });
+    h += "</div></section>";
+  });
+  return h + "</section>";
 }
 ACT.cheatprint = () => window.print();
 

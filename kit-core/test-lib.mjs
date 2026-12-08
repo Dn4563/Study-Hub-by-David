@@ -836,7 +836,12 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     ok(home.q('a.midrow[href="#mid"]'), "course home links to Midterm review");
     home.close();
     ok(/Midterm review/.test(P.q("h1").textContent), "midterm page header");
-    ok(P.w.eval("TABS.map((t) => t[0]).join()") === "mid,exam,set", "midterm tabs: review, mock, settings");
+    const mtabs = P.w.eval("TABS.map((t) => t[0]).join()");
+    ok(mtabs === (P.w.eval("D.cheat.length") ? "mid,exam,cheat,set" : "mid,exam,set"), "midterm tabs: review, mock, cheat sheet (when units have one), settings");
+    if (P.w.eval("D.cheat.length")) {
+      ok(P.w.eval("D.cheat[0].page === 'The midterm: format and scope'"), "midterm cheat sheet starts with the format and scope page");
+      ok(P.w.eval("midUnits().filter((u) => (UNITDATA[u.id].cheat || []).length && (!MIDCFG.cheatUnits || MIDCFG.cheatUnits.includes(u.id))).every((u) => D.cheat.some((b) => b.page && b.page.indexOf(u.label + ':') === 0))"), "midterm cheat sheet has a page for each unit");
+    }
     const mu = P.w.eval("midUnits().map((u) => u.id)");
     ok(mu.length > 1, "midterm covers 2+ units");
     ok(P.w.eval("ALL.every((c) => c.unit && c.oid && c.id === c.unit + ':' + c.oid) && new Set(ALL.map((c) => c.id)).size === ALL.length"), "midterm card ids are unit-prefixed and unique");
@@ -867,7 +872,8 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
       if (cfg.aaq) ok(mk.wfr === cfg.aaq && P.w.eval("!!D.practice.frq"), "the mock has " + cfg.aaq + " AAQ, graded by the AAQ checker");
       // frq.self: show-your-work problems (math) are self-marked against a worked solution, so they need no checklist.
       if (cfg.frq) ok(mk.frq === cfg.frq.n && (cfg.frq.self || P.w.eval("PT.secs[0].qs.filter((q) => q.type === 'frq').every((q) => q.parts.every((p) => (p.check && p.check.length) || (p.accept && p.accept.length)))")), "the mock has " + cfg.frq.n + " FRQs, each with a checklist or typed answers" + (cfg.frq.self ? " (or self-marked show-your-work)" : ""));
-      const hasBank = P.w.eval("midUnits().some((u) => UNITDATA[u.id].practice.sections.some((s) => s.mode === 'bank'))");
+      // pool "all": the mock draws from every multiple-choice section, not only the banks.
+      const hasBank = cfg.pool !== "all" && P.w.eval("midUnits().some((u) => UNITDATA[u.id].practice.sections.some((s) => s.mode === 'bank'))");
       if (hasBank) {
         ok(P.w.eval("(() => { const bankIds = new Set(); midUnits().forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.mode === 'bank' && s.questions.forEach((q) => bankIds.add(u.id + ':' + q.id)))); return PT.secs[0].qs.filter((q) => q.type === 'mcq').every((q) => bankIds.has(q.id) || !midUnits().find((u) => u.id === q.unit).id || !UNITDATA[q.unit].practice.sections.some((s) => s.mode === 'bank')); })()"), "the mock's multiple choice comes from the units' midterm banks");
       }

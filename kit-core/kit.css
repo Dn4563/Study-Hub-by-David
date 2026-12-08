@@ -176,6 +176,20 @@ main { padding-top: 20px; }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 16px 24px; }
 .cblock h3 { margin-top: 8px; }
 .cblock ul { padding-left: 20px; margin: 0; }
+.cpage + .cpage { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.cpt { font: 600 1.25rem/1.3 var(--serif); margin: 8px 0 12px; }
+.cblock li { margin-bottom: 4px; }
+@media print {
+  .cheat { font-size: 9pt; line-height: 1.25; }
+  .cheat .cgrid { display: block; columns: 2; column-gap: 20px; }
+  .cheat .cblock { break-inside: avoid; margin-bottom: 6px; }
+  .cheat h3 { font-size: 10pt; margin: 4px 0 2px; }
+  .cheat .cpt { font-size: 13pt; margin: 0 0 6px; }
+  .cheat li { margin: 0; }
+  .cheat table { font-size: 8.5pt; }
+  .cheat :is(td, th) { font-size: 1em; padding: 1px 4px; }
+  .cpage + .cpage { break-before: page; margin: 0; padding: 0; border: 0; }
+}
 
 /* flashcards */
 .ctl { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; }
