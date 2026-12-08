@@ -895,7 +895,7 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     ok(/Your midterm review/.test(P.q("#modalhost").textContent), "setup ends on a summary");
     P.click(P.q('#modalhost [data-act="mnext"]'), "save");
     if (P.w.eval("MIDCFG.mc === 0")) ok(P.w.eval("PT.secs[0].qs.length") === P.w.eval("(MIDCFG.laqKinds || []).length || MIDCFG.laq"), "an essay-only mock keeps its essays when a unit is left out");
-    else ok(!P.w.eval("PT.secs[0].qs.some((q) => q.unit === " + JSON.stringify(drop) + ")"), "the mock leaves out a unit that isn't on the midterm");
+    else ok(!P.w.eval("PT.secs[0].qs.some((q) => q.unit === " + JSON.stringify(drop) + " && !(q.laq && MIDCFG.laqKinds))"), "the mock leaves out a unit that isn't on the midterm (essay kinds keep their shape)");
     ok(P.w.eval("UI.run && UI.run.qs.length") === (mu.length - 1) * 3, "quick check: 3 questions per picked unit");
     // first answer wrong, the rest right
     const first = P.w.eval("(() => { const q = UI.run.qs[0]; return q.card ? { u: q.card.unit, oid: q.card.oid } : null; })()");

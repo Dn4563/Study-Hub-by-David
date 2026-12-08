@@ -32,6 +32,7 @@ One entry per course; units list `url` ending in `#<unitId>` and `testDate` when
 
 ## Midterm length
 Every midterm is 2 hours (`"mins": 120`), 3 with 50% extra time, 4 with 100% (David, Dec 8). Never use 90 minutes.
+AP Lang's midterm is 2 hours too: about 60 stimulus-based MC (passage sets: reading on public-domain speeches, writing on drafts written for the kit; the count is David's estimate, VERIFY) then ONE essay the student chooses (rhetorical analysis or argument). Mock: `mc` 60 with `mcPer` so whole sets fit, then `laqKinds ["ra","arg"]`. Fiveable's printable is a style reference only.
 
 ## Questions (short version; full list in reference/questions.md)
 - Hard, exam-style; wrong choices are real mistakes/misconceptions, each with a `why`.

@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-08-aplang-midterm-mc",
+   "date": "2026-12-08",
+   "size": "major",
+   "course": "aplang",
+   "title": "AP Lang mock midterm: multiple choice added",
+   "text": "The mock midterm is now 2 hours: about 60 multiple-choice questions on speeches and student drafts, then one essay you choose. The four new question sets are in Practice too."
+  },
+  {
    "id": "2026-12-08-pen-marks",
    "date": "2026-12-08",
    "size": "small",
