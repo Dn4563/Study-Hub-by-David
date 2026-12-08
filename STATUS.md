@@ -157,6 +157,8 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
 - **Storage:** progress keys are `sk:<course>:<unit>:kit` and `:pt`. Old keys migrate automatically.
 - **One theme everywhere (Nov 13):** light/dark is one site-wide setting, `sk:theme`. The hub's Dark mode switch and Settings → Theme in any unit both change it, and the hub, every course home page and every unit follow it (open tabs update too). Old choices carry over (`sk:hub:theme`, then the course's saved theme). Text size stays per course. Download backup includes the theme. Phineas's own Psych page is a different site and isn't affected.
 
+- **Claude skills (Dec 8, hub repo `.claude/skills/`):** `study-kit` collects the working rules (engine and `course.json` layout, adding a course or midterm, question rules, each course's midterm format, work branch → "push" → `main`, Pages, What's new, tests, efficiency); long lists in `study-kit/reference/` (repos, engine, midterms, questions). Keep `reference/midterms.md` and `repos.md` in step with this file. `unslop` (Damir Sokolovsky, CC BY 4.0, files unchanged from github.com/heydamir/unslop, license kept) is installed for the design pass after Chem; not run on any kit yet.
+
 ## David's standing rules (also in each repo's CLAUDE.md)
 - **New units:** `learnMix` and `recall` on, plus `asks.json`. One fact per card, and definitions never repeat their term.
 - **Questions:**
