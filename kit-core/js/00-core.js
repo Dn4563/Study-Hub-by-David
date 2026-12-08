@@ -136,6 +136,8 @@ function midData() {
     });
     open = open.filter((p) => quota.get(p) < p.n);
   }
+  /* "mcPer": { unitId: count } sets each unit's own share (Pre-Calc: 25 from Units 1-3, 10 from Unit 4). */
+  if (MIDCFG && MIDCFG.mcPer) pools.forEach((p) => quota.set(p, Math.min(p.n, MIDCFG.mcPer[p.u.id] || 0)));
   pools.forEach((p) => {
     let n = 0;
     p.groups.forEach((g) => {

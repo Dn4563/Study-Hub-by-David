@@ -832,6 +832,8 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
         "mock draws one written question per listed kind (saqKinds / laqKinds), none repeated",
       );
     else ok(mock0.length >= Math.min(40, 10) && mu.every((u) => mock0.some((id) => id.startsWith(u + ":")) || !P.w.eval("UNITDATA[" + JSON.stringify(u) + "].practice.sections.some((s) => s.questions.some((q) => q.type === 'mcq'))")), "mock midterm draws from every unit with multiple choice");
+    if (P.w.eval("!!MIDCFG.mcPer"))
+      ok(P.w.eval("(() => { const qs = PT.secs[0].qs.filter((q) => q.type === 'mcq'); return Object.keys(MIDCFG.mcPer).every((u) => { const n = qs.filter((q) => q.unit === u).length, want = MIDCFG.mcPer[u]; return n >= want && n <= want + 1; }); })()"), "mock takes each unit's own count of multiple choice (mcPer)");
     ok(P.w.eval("PT.secs[0].qs.every((q) => !q.src || PT.secs[0].sources[q.src])"), "mock questions keep their sources");
     {
       const cfg = P.w.eval("MIDCFG"),

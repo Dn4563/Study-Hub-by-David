@@ -248,6 +248,51 @@
         "url": "https://dn4563.github.io/Hebrew-Study-Kit/#mid",
         "date": "2026-12-07"
       }
+    },
+    {
+      "id": "precalc",
+      "name": "Pre-Calculus Honors",
+      "description": "Built from the class guided notes for Units 1–4 and the midterm review: every rule retaught with why it works and a worked example, plus a full formula sheet.",
+      "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/",
+      "owner": "self",
+      "accent": "#3B5BA9",
+      "accentDark": "#9DB4F0",
+      "status": "active",
+      "units": [
+        {
+          "label": "Formulas",
+          "title": "Formula Sheet",
+          "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#u0"
+        },
+        {
+          "label": "Unit 1",
+          "title": "Fundamental Skills",
+          "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#u1",
+          "testDate": "2026-12-16"
+        },
+        {
+          "label": "Unit 2",
+          "title": "Functions and Their Graphs",
+          "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#u2",
+          "testDate": "2026-12-16"
+        },
+        {
+          "label": "Unit 3",
+          "title": "Power, Polynomial and Rational Functions",
+          "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#u3",
+          "testDate": "2026-12-16"
+        },
+        {
+          "label": "Unit 4",
+          "title": "Exponential and Logarithmic Functions",
+          "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#u4",
+          "testDate": "2026-12-16"
+        }
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/Pre-Calc-Study-Kit/#mid",
+        "date": "2026-12-16"
+      }
     }
   ]
 }
