@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-08-precalc-harder",
+   "date": "2026-12-08",
+   "size": "small",
+   "course": "precalc",
+   "title": "Harder midterm questions",
+   "text": "The mock midterm and the unit test practice now use multi-step questions like the real test."
+  },
+  {
    "id": "2026-12-08-chem-ch1-7",
    "date": "2026-12-08",
    "size": "major",

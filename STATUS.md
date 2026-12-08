@@ -12,7 +12,7 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
 | Jewish History Honors: https://dn4563.github.io/Jewish-History-Study-Kit/ | `Dn4563/Jewish-History-Study-Kit` | `/home/user/jewish-history-study-kit` |
 | Hebrew 10 Advanced: https://dn4563.github.io/Hebrew-Study-Kit/ (live Dec 8; Pages on) | `Dn4563/Hebrew-Study-Kit` | `/home/user/hebrew-study-kit` |
 | AP English Language: https://dn4563.github.io/AP-Lang-Study-Kit/ (live Dec 8; Pages on) | `Dn4563/AP-Lang-Study-Kit` | `/home/user/ap-lang-study-kit` |
-| Pre-Calculus Honors: https://dn4563.github.io/Pre-Calc-Study-Kit/ (pushed to `main` Dec 8; Pages must be turned on) | `Dn4563/Pre-Calc-Study-Kit` | `/home/user/pre-calc-study-kit` |
+| Pre-Calculus Honors: https://dn4563.github.io/Pre-Calc-Study-Kit/ (live Dec 8) | `Dn4563/Pre-Calc-Study-Kit` | `/home/user/pre-calc-study-kit` |
 | AP Business: https://dn4563.github.io/AP-Business-Study-Kit-by-David/ (live Nov 13; Pages must be turned on) | `Dn4563/AP-Business-Study-Kit-by-David` | `/home/user/ap-business-study-kit-by-david` |
 | Psych (Phineas's, link only, never edit): https://ichbleibhier.github.io/Psych-Unit-1/Psych%20Unit%201%20Study%20Kit.html | `ichbleibhier/Psych-Unit-1` (he changed his username from brother12334 on Nov 26; all his links changed) | none |
 
@@ -172,7 +172,7 @@ David Noskow (10th grade, DKJA) keeps study kits for his classes. They all build
 - **Wording:** be direct and precise; David notices word choice.
 
 ## Open items
-- **Pre-Calc kit:** pushed to `main` Dec 8 (What's new `2026-12-08-precalc-kit`, everyone). David turns on Pages (Settings → Pages → main / root); until then the site and hub link 404. Mock: mostly MC (25/25/25/10) + 3 self-marked show-your-work problems (`frq.self`, teacher via David: mostly MC, a few non-MC). Harder questions (Dec 8, work branch, not live): 21 midterm-bank and 9 Unit test practice questions that were one-step plug-ins replaced with multi-step ones (all four units; answers sympy-checked). Proposed What's new: small, precalc, "Harder midterm questions".
+- **Pre-Calc kit:** pushed to `main` Dec 8 (What's new `2026-12-08-precalc-kit`, everyone). Pages on (Dec 8). Mock: mostly MC (25/25/25/10) + 3 self-marked show-your-work problems (`frq.self`, teacher via David: mostly MC, a few non-MC). Harder questions (Dec 8, live Dec 8, What's new `2026-12-08-precalc-harder`): 21 midterm-bank and 9 Unit test practice questions that were one-step plug-ins replaced with multi-step ones (all four units; answers sympy-checked).
 - **Midterm length (David, Dec 8):** every midterm is 2 hours, 3 with 50% extra time, 4 with 100%. Pre-Calc, Jewish History (extended time until 3:30 / 4:30) and Chem set to 120 min; rule added to the study-kit skill. AP Lang's mock essay is still timed at 40 min (one essay): VERIFY with David.
 - **Pushed Dec 8:** Pre-Calc, Gemini visibility (What's new `2026-12-08-gemini-visible`, all), Jewish History Unit 2 + midterm (`2026-12-08-jhist-midterm`), the skills. Engine test: `midterm.frq.self` lets a mock's show-your-work problems be self-marked (no checklist).
 - **AP Lang kit:** Pages on and live (Dec 8). What's new entry `2026-12-07-aplang-kit` (everyone). Drive's "How to Build a Thesis.pdf" in AP Lang is an AP World sheet.
