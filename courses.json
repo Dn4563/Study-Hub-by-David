@@ -139,8 +139,18 @@
           "title": "Avraham to Nation",
           "url": "https://dn4563.github.io/Jewish-History-Study-Kit/#u1",
           "testDate": "2026-12-16"
+        },
+        {
+          "label": "After Test 1",
+          "title": "Nation, Israel's 2026 Election and Chanukah",
+          "url": "https://dn4563.github.io/Jewish-History-Study-Kit/#u2",
+          "testDate": "2026-12-16"
         }
-      ]
+      ],
+      "midterm": {
+        "url": "https://dn4563.github.io/Jewish-History-Study-Kit/#mid",
+        "date": "2026-12-16"
+      }
     },
     {
       "id": "apbus",
