@@ -46,6 +46,7 @@ function homeHTML() {
   let h =
     '<header class="top"><div class="topbar">' +
     hubLink() +
+    (typeof gemHeadHTML === "function" ? gemHeadHTML() : "") +
     '</div><h1 class="course">' +
     esc(COURSE.name) +
     '</h1><p class="lede">' +
@@ -382,9 +383,11 @@ function render() {
     (fullHead ? "" : " slimtop") +
     '"><div class="topbar">' +
     hubLink() +
+    '<span class="topr">' +
+    (typeof gemHeadHTML === "function" ? gemHeadHTML() : "") +
     '<button class="btn ghost" data-act="home">' +
     ICON.grid +
-    "All units</button></div>" +
+    "All units</button></span></div>" +
     (fullHead
       ? '<p class="kicker">' + esc(COURSE.name + ", " + UNIT.label) + "</p><h1>" + esc(UNIT.title) + "</h1>" + (test ? '<p class="testchip">' + esc(test) + "</p>" : "")
       : '<p class="slimline"><span class="slimt">' + esc(UNIT.mid ? UNIT.title : UNIT.label + ": " + UNIT.title) + "</span>" + (test ? '<span class="slimd">' + esc(test) + "</span>" : "") + "</p>") +

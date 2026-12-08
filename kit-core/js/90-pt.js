@@ -437,7 +437,7 @@ function wfrHTML(q, s, nav, topic, sec) {
     '<div class="qnav"><button class="btn" data-act="ptcheck">' +
     (s.revealed ? "Recheck my answers" : "Check my answers") +
     "</button>" +
-    (gemOn ? '<button class="btn sec" data-act="gemgrade"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button>" : "") +
+    (gemOn ? '<button class="btn sec" data-act="gemgrade"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button>" : typeof gemOffBtn === "function" ? gemOffBtn() : "") +
     '<button class="btn ghost" data-act="ptclear">Clear answers</button>' +
     nav +
     "</div>" +
@@ -573,7 +573,8 @@ function writtenHTML(q, s, nav, topic, sec) {
       '">I missed it</button></div></div>';
   });
   const f = frac(q, s);
-  if (!isTyped(q) && typeof gemKey === "function" && gemKey())
+  if (!isTyped(q) && typeof gemKey === "function" && !gemKey()) h += '<div class="qnav">' + gemOffBtn() + "</div>";
+  else if (!isTyped(q) && typeof gemKey === "function")
     h +=
       '<div class="qnav"><button class="btn sec" data-act="gemw"' +
       (s.aiwLoading ? " disabled" : "") +

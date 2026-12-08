@@ -289,7 +289,7 @@ function frPracticeHTML() {
     '<div class="qnav"><button class="btn" data-act="frcheck">' +
     (s.revealed ? "Recheck my answers" : "Check my answers") +
     "</button>" +
-    (gemOn ? '<button class="btn sec" data-act="frgem"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button>" : "") +
+    (gemOn ? '<button class="btn sec" data-act="frgem"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button>" : gemOffBtn()) +
     '<button class="btn sec frnext" data-act="frnext">Next ' +
     (kind === "ebq" ? "prompt" : "article") +
     ICON.chev +
@@ -414,7 +414,7 @@ function frResultsHTML() {
       "</details>" +
       frScoreHTML(q, s) +
       frPartsHTML(q, s, "review") +
-      (gemOn ? '<div class="qnav"><button class="btn sec" data-act="frgem" data-i="' + i + '"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button></div>" : "") +
+      '<div class="qnav">' + (gemOn ? '<button class="btn sec" data-act="frgem" data-i="' + i + '"' + (s.aiLoading ? " disabled" : "") + ">Grade with Gemini</button>" : gemOffBtn()) + "</div>" +
       "</section>";
   });
   return h;

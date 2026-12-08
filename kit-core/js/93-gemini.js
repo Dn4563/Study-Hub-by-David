@@ -350,29 +350,45 @@ ACT.gemw = async () => {
 };
 window.ACT_gemwForTest = () => ACT.gemw();
 
-/* First time a student reaches a written question without a key: a small card. "Not now" hides it for 3 days,
-   "Don't ask again" for good (both remembered for the whole site). */
+/* First time a student opens a written question without a key: a pop-up. "Not now" hides it for 1 day
+   (remembered for the whole site); an old "never" flag from the removed "Don't ask again" button is ignored.
+   It opens at most once per page load, never over another pop-up or during a timed mock midterm. */
 const GEMASK = "sk:gemini-ask";
-function gemAskHTML() {
-  if (gemKey()) return "";
+let gemAsked = false;
+function gemAskDue() {
+  if (gemKey()) return false;
   const a = readJSON(GEMASK);
-  if (a && (a.never || (a.until && a.until > Date.now()))) return "";
-  return (
-    '<div class="gemask" role="note"><b>Get free AI grading for written answers</b><p>Add a free Gemini key once. It works on every kit on this site, and the built-in checker always works without it.</p>' +
-    '<div class="qnav"><button class="btn small" data-act="gemsetup">Set up (about 2 minutes)</button><button class="btn sec small" data-act="gemlater">Not now</button><button class="btn ghost small" data-act="gemnever">Don\'t ask again</button></div></div>'
-  );
+  return !(a && a.until && a.until > Date.now());
+}
+/* Called while a written question is drawn; returns no HTML (the offer is a pop-up now). */
+function gemAskHTML() {
+  if (gemAsked || MODAL.o || !gemAskDue() || (typeof midHold === "function" && midHold())) return "";
+  gemAsked = true;
+  openModal({
+    title: "Free AI grading",
+    body: () =>
+      "<h2>Get free AI grading for written answers</h2><p>Add a free Gemini key once and Gemini grades your written answers like a teacher would. It works on every kit on this site, and the built-in checker always works without it.</p>" +
+      '<div class="mfoot"><button class="btn sec" data-act="gemlater">Not now</button><button class="btn" data-act="gemsetup">Set up (2 min)</button></div>',
+  });
+  return "";
+}
+/* Without a key, "Grade with Gemini" still shows, greyed out; clicking it opens the setup pop-up. */
+function gemOffBtn(label) {
+  return '<button class="btn sec gemoff" data-act="gemsetup" aria-disabled="true" title="Needs a free Gemini key. Click to set it up.">' + (label || "Grade with Gemini") + "</button>";
+}
+/* "AI grading: on / off" in every kit's header; opens the setup pop-up. */
+function gemHeadHTML() {
+  const on = !!gemKey();
+  return '<button class="gemhead' + (on ? " on" : "") + '" data-act="gemsetup" aria-label="AI grading is ' + (on ? "on" : "off") + '. Set up Gemini AI grading"><i aria-hidden="true"></i>AI grading: ' + (on ? "on" : "off") + "</button>";
 }
 ACT.gemsetup = () => {
   if (MODAL.o) closeModal(true);
   UI.gemMsg = "";
-  openModal({ title: "Gemini AI grading", wide: true, body: () => gemCardHTML() + '<div class="mfoot"><span></span><button class="btn" data-act="mclose">Done</button></div>' });
+  openModal({ title: "Gemini AI grading", wide: true, body: () => gemCardHTML() + '<div class="mfoot"><span></span><button class="btn" data-act="mclose">Done</button></div>', onClose: () => render() });
 };
 ACT.gemlater = () => {
-  writeJSON(GEMASK, { until: Date.now() + 3 * 86400000 });
-  render();
-};
-ACT.gemnever = () => {
-  writeJSON(GEMASK, { never: true });
+  writeJSON(GEMASK, { until: Date.now() + 86400000 });
+  if (MODAL.o) closeModal(true);
   render();
 };
 /* A saved key that stops working (wrong key, turned off, over the free limit): say so and offer to fix it. */

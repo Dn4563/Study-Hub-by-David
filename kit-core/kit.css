@@ -610,9 +610,6 @@ a.homeresume:hover { border-color: var(--accent); }
 .kwbox { margin: 8px 0 6px; }
 .kwh { font-weight: 600; margin: 0 0 4px; }
 .aiw { margin: 6px 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--accent-wash); }
-.gemask { margin: 14px 0 4px; padding: 14px 16px; border: 1px solid var(--accent); background: var(--accent-wash); border-radius: var(--r); }
-.gemask p { margin: 4px 0 0; color: var(--ink-2); max-width: 62ch; }
-.gemask .qnav { margin-top: 10px; }
 .fhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .fhead .hint { margin: 0; max-width: 60ch; }
 .fseg { margin: 0; }
@@ -668,7 +665,7 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 .newslink { margin: 14px 0 0; }
 
 /* Timed mock midterm (js/78-midterm.js): no checking until it's submitted */
-body.pthold [data-act="ptcheck"], body.pthold [data-act="gemgrade"], body.pthold [data-act="gemw"], body.pthold main [data-act="ptres"] { display: none; }
+body.pthold [data-act="ptcheck"], body.pthold [data-act="gemgrade"], body.pthold [data-act="gemw"], body.pthold .gemoff, body.pthold main [data-act="ptres"] { display: none; }
 .midinfo { margin: 10px 0 0; }
 
 /* Hebrew course (course.json "lang": "he", class on <html>): each block takes its direction from its first letter,
@@ -690,3 +687,14 @@ body.pthold [data-act="ptcheck"], body.pthold [data-act="gemgrade"], body.pthold
   .he .cheat :is(td, th) { padding: 1px 4px; }
   .he .cheat li { margin: 0; }
 }
+
+/* Gemini: greyed-out "Grade with Gemini" without a key (still opens setup), and the header on/off label. */
+.btn.gemoff { opacity: .55; filter: grayscale(1); }
+.btn.gemoff:hover { opacity: .8; }
+.topr { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.gemhead { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+.gemhead i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2); }
+.gemhead.on { color: var(--accent); border-color: var(--accent); }
+.gemhead.on i { background: var(--accent); }
+.hublink { white-space: nowrap; }
+@media (max-width: 440px) { .topbar { gap: 6px; } .topr { gap: 2px; } .gemhead { padding: 3px 8px; font-size: .78rem; } .topr .btn.ghost { padding: 8px 6px; } }
