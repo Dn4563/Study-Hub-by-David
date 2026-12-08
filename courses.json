@@ -101,6 +101,12 @@
       "status": "active",
       "units": [
         {
+          "label": "Chapters 1–2",
+          "title": "Measurements and Calculations",
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch01",
+          "testDate": "2026-12-17"
+        },
+        {
           "label": "Chapter 3",
           "title": "Matter",
           "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch03",
@@ -116,6 +122,18 @@
           "label": "Chapter 5",
           "title": "Nomenclature",
           "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch05",
+          "testDate": "2026-12-17"
+        },
+        {
+          "label": "Chapter 6",
+          "title": "Chemical Reactions",
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch06",
+          "testDate": "2026-12-17"
+        },
+        {
+          "label": "Chapter 7",
+          "title": "Reactions in Aqueous Solutions",
+          "url": "https://dn4563.github.io/Pre-AP-Chemistry-Study-Kit/#ch07",
           "testDate": "2026-12-17"
         }
       ],

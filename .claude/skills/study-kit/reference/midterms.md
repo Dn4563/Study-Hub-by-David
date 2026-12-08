@@ -11,6 +11,6 @@ Every midterm is **2 hours** (`"mins": 120`): 3 hours with 50% extra time, 4 wit
 | AP World | Tue Dec 15 | 30 MC + 2 SAQs (source / no source) + 1 LEQ from 2 of the guide's 4 prompts, Units 1–4, 2 h | — (teacher's guide) |
 | Pre-Calc | Wed Dec 16, 8 A.M. | mostly MC (teacher): 25 MC each Units 1–3 + 10 MC Unit 4 (`mcPer`) + 3 show-your-work (`frq`), 2 h; Formula Sheet not in it; questions test level or harder | logs |
 | Jewish History | Wed Dec 16, 12:30 | 45 MC (33 Test 1, 12 After Test 1) + 10 hard short answers, 2 h | units |
-| Pre-AP Chem | Thu Dec 17 | 40 MC placeholder; covers Chapters 1–7 (kit has 3–5) | format; Ch 1, 2, 6, 7 to build from Drive |
+| Pre-AP Chem | Thu Dec 17, 8–10 | 40 MC from all six chapter banks (Ch 1–2, 3, 4, 5, 6, 7); 2 h | format (none from the teacher yet) |
 
 Fit the mock to the real format as soon as David sends it; put the source of each fact in `verify`.
