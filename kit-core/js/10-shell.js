@@ -390,7 +390,7 @@ function render() {
     ICON.grid +
     "All units</button></span></div>" +
     (fullHead
-      ? '<p class="kicker">' + esc(COURSE.name + ", " + UNIT.label) + "</p><h1>" + esc(UNIT.title) + "</h1>" + (test ? '<p class="testchip">' + esc(test) + "</p>" : "")
+      ? '<p class="kicker">' + esc(COURSE.name + ", " + UNIT.label) + "</p><h1>" + esc(UNIT.title) + "</h1>" + (test ? '<p class="testchip">' + esc(test) + "</p>" : "") + (UNIT.note ? '<p class="unote">' + esc(UNIT.note) + "</p>" : "")
       : '<p class="slimline"><span class="slimt">' + esc(UNIT.mid ? UNIT.title : UNIT.label + ": " + UNIT.title) + "</span>" + (test ? '<span class="slimd">' + esc(test) + "</span>" : "") + "</p>") +
     "</header>";
   h += navHTML() + (typeof planBarHTML === "function" ? planBarHTML() : "") + (typeof focusBarHTML === "function" ? focusBarHTML() : "") + (UNIT.mid && typeof midMockBarHTML === "function" ? midMockBarHTML() : "");

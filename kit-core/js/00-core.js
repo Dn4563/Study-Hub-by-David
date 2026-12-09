@@ -40,6 +40,10 @@ const ICON = {
    "format": "50 multiple choice + 1 AAQ", "mc": 50, "aaq": 1, "frq": { "n": 2, "units": ["u2"] }, "saq": 2, "laq": 1, "units": [...], "note": "shown after the format" }):
    a page at #mid built from the course's units, for courses with 2 or more units that have cards. */
 const MIDCFG = COURSE.midterm || null;
+/* "decks": { unitId: [deck ids] } keeps only those decks of a unit in everything midterm: the daily review, quick check,
+   read-first terms, unit strength, the mock and the written questions. A question from such a unit counts only when its
+   "deck" is listed (untagged questions are left out). Pre-Calc: Unit 4 Decks 1-2 (no logs). Kits without it are unchanged. */
+const midDeckOk = (uid, deck) => !MIDCFG || !MIDCFG.decks || !MIDCFG.decks[uid] || MIDCFG.decks[uid].indexOf(deck) >= 0;
 const midUnits = () =>
   MIDCFG ? COURSE.units.filter((u) => (!MIDCFG.units || MIDCFG.units.indexOf(u.id) >= 0) && UNITDATA[u.id] && (UNITDATA[u.id].decks || []).some((d) => !d.optional)) : [];
 const midOn = () => midUnits().length > 1;
@@ -47,7 +51,7 @@ const midOn = () => midUnits().length > 1;
 /* Which unit is open: the part of the address after #. No match means the course home page. */
 const UNIT = (() => {
   const id = decodeURIComponent(location.hash.slice(1));
-  if (id === "mid" && midOn()) return { id: "mid", label: "Midterm", title: "Midterm review", mid: true, learnMix: midUnits().every((u) => u.learnMix) };
+  if (id === "mid" && midOn()) return { id: "mid", label: "Midterm", title: "Midterm review", mid: true, learnMix: midUnits().every((u) => u.learnMix), note: MIDCFG.scopeNote };
   return COURSE.units.find((u) => u.id === id) || null;
 })();
 /* The midterm page's data: every deck and scenario of its units (ids prefixed with the unit, so they never clash),
@@ -71,7 +75,7 @@ function midData() {
     const src = UNITDATA[u.id];
     Object.assign(data.images, src.images || {});
     src.decks.forEach((dk) => {
-      if (dk.optional) return;
+      if (dk.optional || !midDeckOk(u.id, dk.id)) return;
       data.decks.push({
         id: u.id + ":" + dk.id,
         name: dk.name,
@@ -86,10 +90,11 @@ function midData() {
         })),
       });
     });
-    (src.sq || []).forEach((s) => data.sq.push(Object.assign({}, s, { deck: u.id + ":" + s.deck, unit: u.id })));
+    (src.sq || []).forEach((s) => midDeckOk(u.id, s.deck) && data.sq.push(Object.assign({}, s, { deck: u.id + ":" + s.deck, unit: u.id })));
   });
   /* Midterm cheat sheet: a format-and-scope page (the "cheat" blocks in course.json "midterm"), then each unit's
-     cheat sheet on its own page. "cheatUnits" can drop units whose cheat sheet isn't wanted. */
+     cheat sheet on its own page. "cheatUnits" can drop units whose cheat sheet isn't wanted; a unit's cheat block with
+     "midterm": false (Pre-Calc's log blocks) stays on the unit's own sheet only. */
   data.cheat = [];
   if (MIDCFG) {
     const fmt = [];
@@ -101,7 +106,7 @@ function midData() {
     (MIDCFG.cheat || []).forEach((b) => data.cheat.push(b));
     us.forEach((u) => {
       if (MIDCFG.cheatUnits && MIDCFG.cheatUnits.indexOf(u.id) < 0) return;
-      (UNITDATA[u.id].cheat || []).forEach((b, i) => data.cheat.push(Object.assign({}, b, i ? {} : { page: u.label + ": " + u.title })));
+      (UNITDATA[u.id].cheat || []).filter((b) => b.midterm !== false).forEach((b, i) => data.cheat.push(Object.assign({}, b, i ? {} : { page: u.label + ": " + u.title })));
     });
   }
   let seed = (M.seed || 1) >>> 0;
@@ -131,7 +136,7 @@ function midData() {
     /* A unit's hidden "Midterm bank" (harder, exam-style questions) is used when it has one. */
     (midSecs(u) || []).forEach((s) =>
       s.questions.forEach((q) => {
-        if (q.type !== "mcq" || seen[q.stem + "|" + (q.src || "")]) return;
+        if (q.type !== "mcq" || !midDeckOk(u.id, q.deck) || seen[q.stem + "|" + (q.src || "")]) return;
         seen[q.stem + "|" + (q.src || "")] = 1;
         const k = q.src ? "s:" + q.src : "q:" + q.id;
         if (!byKey[k]) {
@@ -199,7 +204,7 @@ function midData() {
     const pool = [];
     COURSE.units
       .filter((u) => (MIDCFG.frq.units || []).indexOf(u.id) >= 0 && UNITDATA[u.id] && pick.indexOf(u) >= 0)
-      .forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.questions.forEach((q) => q.type === "frq" && pool.push({ q: q, s: s, u: u }))));
+      .forEach((u) => UNITDATA[u.id].practice.sections.forEach((s) => s.questions.forEach((q) => q.type === "frq" && midDeckOk(u.id, q.deck) && pool.push({ q: q, s: s, u: u }))));
     mix(pool)
       .slice(0, MIDCFG.frq.n || 2)
       .forEach((x) => {
@@ -224,7 +229,7 @@ function midData() {
       kindOf = (q) => q.kind || (laq ? "" : q.src ? "src" : "nosrc"),
       poolOf = (units) => {
         const pool = [];
-        units.forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && pool.push({ q: q, s: s, u: u }))));
+        units.forEach((u) => ((UNITDATA[u.id].practice || {}).sections || []).forEach((s) => s.questions.forEach((q) => q.type === "saq" && !!q.laq === laq && midDeckOk(u.id, q.deck) && pool.push({ q: q, s: s, u: u }))));
         return pool;
       };
     let drawn;

@@ -860,6 +860,30 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
     if (P.w.eval("!!MIDCFG.mcPer"))
       ok(P.w.eval("(() => { const qs = PT.secs[0].qs.filter((q) => q.type === 'mcq'); return Object.keys(MIDCFG.mcPer).every((u) => { const n = qs.filter((q) => q.unit === u).length, want = MIDCFG.mcPer[u]; return n >= want && n <= want + 1; }); })()"), "mock takes each unit's own count of multiple choice (mcPer)");
     ok(P.w.eval("PT.secs[0].qs.every((q) => !q.src || PT.secs[0].sources[q.src])"), "mock questions keep their sources");
+    if (P.w.eval("!!MIDCFG.decks")) {
+      // midterm.decks: a unit limited to some decks (Pre-Calc Unit 4: Decks 1-2). Nothing from its other decks may reach the
+      // review, quick check, read-first terms, mock (25 different mocks) or the midterm cheat sheet.
+      const bad = P.w.eval(`(() => {
+        const K = "sk:" + COURSE.id + ":mid:kit", keep = localStorage.getItem(K), out = [], want = {};
+        const okd = (u, k) => !MIDCFG.decks[u] || MIDCFG.decks[u].map(String).includes(String(k));
+        midUnits().forEach((u) => UNITDATA[u.id].decks.forEach((dk) => { if (!dk.optional && okd(u.id, dk.id)) dk.sections.forEach((sc, si) => sc.cards.forEach((c, ci) => (want[u.id + ":" + (c.id0 || dk.id + "." + si + "." + ci)] = 1))); }));
+        D.decks.forEach((dk) => okd(dk.unit, dk.id.slice(dk.unit.length + 1)) || out.push("deck " + dk.id));
+        D.sq.forEach((s) => okd(s.unit, s.deck.slice(s.unit.length + 1)) || out.push("scenario " + s.id));
+        if (ALL.length !== Object.keys(want).length || ALL.some((c) => !want[c.id])) out.push("cards outside the midterm decks");
+        [true, false].forEach((chk) => midBuild(chk).cards.forEach((c) => want[c.id] || out.push("review card " + c.id)));
+        for (let seed = 1; seed <= 25; seed++) {
+          localStorage.setItem(K, JSON.stringify({ mid: { seed: seed } }));
+          const m = midData(), qs = [].concat(...m.practice.sections.map((s) => s.questions));
+          qs.forEach((q) => okd(q.unit, q.deck) || out.push("mock " + q.id));
+          Object.keys(MIDCFG.decks).forEach((u) => { const n = qs.filter((q) => q.unit === u && q.type === "mcq").length; if (MIDCFG.mcPer && n !== MIDCFG.mcPer[u]) out.push(u + " mock count " + n); });
+          m.cheat.forEach((b) => b.midterm === false && out.push("cheat " + b.title));
+        }
+        keep === null ? localStorage.removeItem(K) : localStorage.setItem(K, keep);
+        return [...new Set(out)];
+      })()`);
+      ok(!bad.length, "midterm decks: only the listed decks reach the review, quick check, mock and cheat sheet" + (bad.length ? ": " + bad.slice(0, 5).join(", ") : ""));
+    }
+
     {
       const cfg = P.w.eval("MIDCFG"),
         mk = P.w.eval("(() => { const c = {}; PT.secs[0].qs.forEach((q) => (c[q.type] = (c[q.type] || 0) + 1)); return c; })()");

@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-09-precalc-scope",
+   "date": "2026-12-09",
+   "size": "small",
+   "course": "precalc",
+   "title": "Midterm review: no logs",
+   "text": "The midterm covers only Exponential Functions and Growth, Decay and Interest from Unit 4, so the review, quick check, mock and cheat sheet now leave logs out. The log decks are still there for later, marked “not on the midterm.”"
+  },
+  {
    "id": "2026-12-09-apbus-kahoots",
    "date": "2026-12-09",
    "size": "small",

@@ -44,10 +44,12 @@ function midTestLabel() {
 
 /* How strong each unit looks: the last 20 midterm answers on it, plus how many of its terms are marked known. */
 function midStrength(u) {
+  /* Known share of the unit's midterm cards (ALL holds only the decks on the midterm, see "decks" in 00-core.js). */
   const M = midState(),
     h = (M.hist[u.id] || []).slice(-20),
-    p = unitProgress(u),
-    known = p.tot ? p.got / p.tot : 0;
+    kn = (readJSON(keyOf(u, "kit")) || {}).known || {},
+    mine = ALL.filter((c) => c.unit === u.id),
+    known = mine.length ? mine.filter((c) => kn[c.oid]).length / mine.length : 0;
   if (h.length >= 3) return Math.round(100 * (0.7 * (h.reduce((a, b) => a + b, 0) / h.length) + 0.3 * known));
   return known > 0 ? Math.round(100 * known) : null;
 }
