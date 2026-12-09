@@ -11,6 +11,22 @@
  },
  "items": [
   {
+   "id": "2026-12-09-precalc-review",
+   "date": "2026-12-09",
+   "size": "major",
+   "course": "precalc",
+   "title": "Pre-Calc: new cheat sheets and a review of your past tests",
+   "text": "Each unit's cheat sheet is now a real one-page summary. A new \"You missed this before\" set in Practice reworks the kinds of problems missed on earlier tests, with full worked solutions."
+  },
+  {
+   "id": "2026-12-09-jhist-review",
+   "date": "2026-12-09",
+   "size": "major",
+   "course": "jhist",
+   "title": "Jewish History: new cheat sheets and two-text practice",
+   "text": "The cheat sheets now summarize each unit from the study guide, with the skills the test checks. A new \"You missed this before\" set practices the two-text questions and Israel's government."
+  },
+  {
    "id": "2026-12-09-world-cheat-sheets",
    "date": "2026-12-09",
    "size": "major",
