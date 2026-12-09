@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-09-chem-midterm-format",
+   "date": "2026-12-09",
+   "size": "major",
+   "course": "chem",
+   "title": "Chem mock midterm matches the real test",
+   "text": "The mock midterm is now 65 multiple choice plus 7 written questions, focused on the checklist topics: equations, does it react, ionic equations, redox and moles. The cheat sheet lists the sheets you can use on the test, and every chapter has a new one-page cheat sheet."
+  },
+  {
    "id": "2026-12-09-precalc-review",
    "date": "2026-12-09",
    "size": "major",
