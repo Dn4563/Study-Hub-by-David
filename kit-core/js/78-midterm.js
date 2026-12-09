@@ -343,6 +343,39 @@ ACT.midres = () => {
   goTool("exam");
 };
 
+/* Practice links on the midterm page, from course.json "midterm.links":
+   { "title": "Kahoot practice", "note": "...", "items": [{ "title", "detail", "url", "start": true }] }.
+   Each opens in a new tab; the "start" one is marked Start here. Kits without links show nothing. */
+function midLinksHTML() {
+  const L = MIDCFG && MIDCFG.links,
+    items = (L && L.items) || [];
+  if (!items.length) return "";
+  return (
+    '<section class="panel midlinks"><h2>' +
+    esc(L.title || "More practice") +
+    "</h2>" +
+    (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
+    '<ol class="midlinklist">' +
+    items
+      .map(
+        (x) =>
+          '<li><a href="' +
+          esc(x.url) +
+          '" target="_blank" rel="noopener"><span class="mlt"><b>' +
+          esc(x.title) +
+          "</b>" +
+          (x.start ? '<span class="tag ok">Start here</span>' : "") +
+          "</span>" +
+          (x.detail ? '<span class="muted">' + esc(x.detail) + "</span>" : "") +
+          '<span class="sr">(opens in a new tab)</span>' +
+          ICON.chev +
+          "</a></li>",
+      )
+      .join("") +
+    "</ol></section>"
+  );
+}
+
 function midHTML() {
   const M = midState(),
     w = midWeek(),
@@ -386,6 +419,7 @@ function midHTML() {
       (!today ? "Start today's review" : rounds > 1 && done < rounds ? "Start round " + (done + 1) + " of " + rounds : "Do another round") +
       "</button></section>";
   }
+  h += midLinksHTML();
   h += '<h2 class="starth">Your units</h2><ul class="midtiles">';
   midUnits().forEach((u) => {
     const on = midPicked().indexOf(u) >= 0,
