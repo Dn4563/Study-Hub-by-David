@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-09-world-cheat-sheets",
+   "date": "2026-12-09",
+   "size": "major",
+   "course": "apworld",
+   "title": "New AP World cheat sheets and key-term cards",
+   "text": "Each unit's cheat sheet now has the big ideas, the review questions with answers, comparisons, causes and effects, and every term on the teacher's key-term list. Terms that had no card now have one, in a new \"Key terms from the midterm list\" deck in each unit."
+  },
+  {
    "id": "2026-12-09-lang-cheat-sheets",
    "date": "2026-12-09",
    "size": "small",
