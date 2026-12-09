@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-09-psych-cheat-sheets",
+   "date": "2026-12-09",
+   "size": "small",
+   "course": "psych",
+   "title": "New Psych cheat sheets",
+   "text": "Every unit has a new one-page cheat sheet: big ideas, must-know terms, comparisons, cause and effect, and common traps. The midterm review has a printable cheat sheet with the format and every unit."
+  },
+  {
    "id": "2026-12-08-business-midterm-90mc",
    "date": "2026-12-08",
    "size": "major",
