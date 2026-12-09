@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-09-hebrew-cheat",
+   "date": "2026-12-09",
+   "size": "small",
+   "course": "hebrew",
+   "title": "Cleaner Hebrew cheat sheets",
+   "text": "Each unit's cheat sheet now starts with the big ideas and ends with a side-by-side of easy-to-mix-up pairs and the common traps."
+  },
+  {
    "id": "2026-12-09-chem-midterm-format",
    "date": "2026-12-09",
    "size": "major",
