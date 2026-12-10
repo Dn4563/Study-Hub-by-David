@@ -11,6 +11,14 @@
  },
  "items": [
   {
+   "id": "2026-12-10-psych-time",
+   "date": "2026-12-10",
+   "size": "small",
+   "course": "psych",
+   "title": "Psych midterm is 1 hour 30 minutes",
+   "text": "The Psych midterm is 8–9:30 A.M. (extended time until 10:15 or 11). The mock midterm's timer now matches."
+  },
+  {
    "id": "2026-12-10-psych-review-gaps",
    "date": "2026-12-10",
    "size": "small",
