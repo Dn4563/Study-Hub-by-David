@@ -11,6 +11,22 @@
  },
  "items": [
   {
+   "id": "2026-12-10-psych-review-gaps",
+   "date": "2026-12-10",
+   "size": "small",
+   "course": "psych",
+   "title": "Psych midterm: matched to the review sheet",
+   "text": "37 new cards from the official midterm review (research types, depth cues, Gestalt, disorders and who treats them), with practice and mock questions."
+  },
+  {
+   "id": "2026-12-10-business-data-questions",
+   "date": "2026-12-10",
+   "size": "small",
+   "course": "apbus",
+   "title": "Business midterm: more data questions",
+   "text": "9 new cards from the class practice test and 21 new mock questions built on tables: CAC, LTV, profit at each price, refunds, emergency funds and debt-to-income."
+  },
+  {
    "id": "2026-12-09-psych-kahoots",
    "date": "2026-12-09",
    "size": "small",
