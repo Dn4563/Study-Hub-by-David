@@ -893,8 +893,8 @@ export async function clickthrough(htmlPath, { log = console.log } = {}) {
       }
       ok(P.q(".midinfo") && P.q(".midinfo").textContent.includes(cfg.format || "not posted yet"), "the midterm page shows the format (or says it isn't posted)");
       {
-        // Practice links (midterm.links): one new-tab link per item in course.json order, none without links.
-        const want = ((cfg.links || {}).items || []).map((x) => x.url),
+        // Practice links (midterm.links): one new-tab link per item (then per group item) in course.json order, none without links.
+        const want = [...((cfg.links || {}).items || []), ...((cfg.links || {}).groups || []).flatMap((g) => g.items || [])].map((x) => x.url),
           got = P.w.eval("[...document.querySelectorAll('.midlinklist a')].map((a) => a.getAttribute('href') + '|' + a.target + '|' + a.rel)");
         ok(want.length ? got.join() === want.map((u) => u + "|_blank|noopener").join() && P.qa(".midlinks").length === 1 : !P.q(".midlinks"), want.length ? "the midterm page lists " + want.length + " practice links, each in a new tab" : "no practice links section without links");
       }

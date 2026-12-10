@@ -684,6 +684,9 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 .midlinklist .mlt .tag { margin-top: 0; }
 .midlinklist .muted { font-size: .92rem; }
 .midlinklist a:hover b, .midlinklist a:focus-visible b { text-decoration: underline; }
+.midlinkgroup { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--rule); }
+.midlinkgroup h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.midlinkgroup .midlinklist { margin-top: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .midread { margin: 0; display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: 0 20px; }
 .midread dt { font-weight: 600; padding: 8px 0; border-top: 1px solid var(--rule); }

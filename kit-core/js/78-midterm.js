@@ -346,17 +346,11 @@ ACT.midres = () => {
 };
 
 /* Practice links on the midterm page, from course.json "midterm.links":
-   { "title": "Kahoot practice", "note": "...", "items": [{ "title", "detail", "url", "start": true }] }.
+   { "title": "Kahoot practice", "note": "...", "items": [{ "title", "detail", "url", "start": true }] }
+   or, to sort them into headed groups, "groups": [{ "title", "note", "items": [...] }] in place of "items".
    Each opens in a new tab; the "start" one is marked Start here. Kits without links show nothing. */
-function midLinksHTML() {
-  const L = MIDCFG && MIDCFG.links,
-    items = (L && L.items) || [];
-  if (!items.length) return "";
+function midLinkList(items) {
   return (
-    '<section class="panel midlinks"><h2>' +
-    esc(L.title || "More practice") +
-    "</h2>" +
-    (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
     '<ol class="midlinklist">' +
     items
       .map(
@@ -374,7 +368,24 @@ function midLinksHTML() {
           "</a></li>",
       )
       .join("") +
-    "</ol></section>"
+    "</ol>"
+  );
+}
+function midLinksHTML() {
+  const L = MIDCFG && MIDCFG.links,
+    groups = ((L && L.groups) || []).filter((g) => g.items && g.items.length),
+    items = (L && L.items) || [];
+  if (!items.length && !groups.length) return "";
+  return (
+    '<section class="panel midlinks"><h2>' +
+    esc(L.title || "More practice") +
+    "</h2>" +
+    (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
+    (items.length ? midLinkList(items) : "") +
+    groups
+      .map((g) => '<div class="midlinkgroup"><h3>' + esc(g.title) + "</h3>" + (g.note ? '<p class="muted">' + esc(g.note) + "</p>" : "") + midLinkList(g.items) + "</div>")
+      .join("") +
+    "</section>"
   );
 }
 
