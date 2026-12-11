@@ -684,6 +684,22 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 .midlinklist .mlt .tag { margin-top: 0; }
 .midlinklist .muted { font-size: .92rem; }
 .midlinklist a:hover b, .midlinklist a:focus-visible b { text-decoration: underline; }
+.midlinkptr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+.midlinkptr > div { flex: 1 1 18rem; min-width: 0; }
+.midlinkptr .muted { margin: 0; }
+.midlintro { margin: 0 0 16px; }
+.midlinks + .midlinks, .midtoplinks + .midlinks { margin-top: 12px; }
+.midlinklist .mln { font-size: .85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.midtoplinks { border-left: 4px solid var(--accent); background: var(--accent-wash); padding-top: 4px; padding-bottom: 4px; }
+.midtoplinks .midlinklist { margin: 0; }
+.midtoplinks .midlinklist b { font-size: 1.08rem; }
+.midearlier { margin-top: 8px; border-top: 1px solid var(--rule); }
+.midearlier > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; font-weight: 600; color: var(--accent); }
+.midearlier > summary::-webkit-details-marker { display: none; }
+.midearlier > summary svg { transition: transform var(--fast); flex: none; }
+.midearlier[open] > summary svg { transform: rotate(90deg); }
+.midearlier > summary .muted { font-weight: 400; font-size: .9rem; }
+.midearlier .midlinklist { margin-top: 0; border-top: 1px solid var(--rule); }
 .midlinkgroup { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--rule); }
 .midlinkgroup h3 { margin: 0 0 2px; font-size: 1.05rem; }
 .midlinkgroup .midlinklist { margin-top: 4px; }

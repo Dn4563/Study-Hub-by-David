@@ -214,10 +214,7 @@ function initShell() {
   const secs = D.practice.sections.filter((s) => s.mode !== "bank");
   /* The midterm page: its own overview, the mock midterm, and Settings. */
   if (UNIT.mid) {
-    TABS = [["mid", "Midterm review"]];
-    if (secs.length) TABS.push(["exam", "Mock midterm"]);
-    if (D.cheat && D.cheat.length) TABS.push(["cheat", "Cheat sheet"]);
-    TABS.push(["set", "Settings"]);
+    TABS = midTabs();
     UI = { tab: "mid", deck: 0, run: null, q: null, qmsg: "", last: {} };
     if (SAVE.ui && TABS.some((t) => t[0] === SAVE.ui.tab)) UI.tab = SAVE.ui.tab;
     document.title = "Midterm review | " + COURSE.name;
@@ -363,6 +360,8 @@ function view() {
       return UI.run ? runHTML() : midHTML();
     case "cheat":
       return cheatHTML();
+    case "links":
+      return midLinksTabHTML();
     case "prog":
       return progHTML();
     default:
