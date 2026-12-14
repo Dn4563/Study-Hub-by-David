@@ -688,6 +688,7 @@ input.fhide { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-e
 .midlinkptr > div { flex: 1 1 18rem; min-width: 0; }
 .midlinkptr .muted { margin: 0; }
 .midlintro { margin: 0 0 16px; }
+.midlintro + .midlintro { margin-top: -12px; }
 .midlinks + .midlinks, .midtoplinks + .midlinks { margin-top: 12px; }
 .midlinklist .mln { font-size: .85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .midtoplinks { border-left: 4px solid var(--accent); background: var(--accent-wash); padding-top: 4px; padding-bottom: 4px; }

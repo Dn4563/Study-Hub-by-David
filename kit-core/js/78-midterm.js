@@ -346,7 +346,7 @@ ACT.midres = () => {
 };
 
 /* Practice links on the midterm page, from course.json "midterm.links":
-   { "title": "Kahoot practice", "note": "...", "items": [{ "title", "detail", "url", "start": true, "n": 30 }] }
+   { "title": "Kahoot practice", "note": "..." (or a list of lines), "items": [{ "title", "detail", "url", "start": true, "n": 30 }] }
    or, to sort them into headed groups, "groups": [{ "title", "note", "items": [...], "earlier": [...] }].
    With "tab": "Kahoots" the links get their own tab (a "top" list first, highlighted; each group's "earlier" list
    folded away) and the Midterm review tab only points to it. Without "tab" they show as a panel on Midterm review.
@@ -416,7 +416,7 @@ function midLinksHTML() {
     '<section class="panel midlinks"><h2>' +
     esc(L.title || "More practice") +
     "</h2>" +
-    (L.note ? '<p class="muted">' + esc(L.note) + "</p>" : "") +
+    [].concat(L.note || []).map((x) => '<p class="muted">' + esc(x) + "</p>").join("") +
     (items.length ? midLinkList(items) : "") +
     groups
       .map((g) => '<div class="midlinkgroup"><h3>' + esc(g.title) + "</h3>" + (g.note ? '<p class="muted">' + esc(g.note) + "</p>" : "") + midLinkList(g.items) + "</div>")
@@ -427,7 +427,8 @@ function midLinksHTML() {
 /* The links tab: intro, the highlighted top row(s), then one card per group with its older links folded away. */
 function midLinksTabHTML() {
   const L = midLinksCfg() || {};
-  let h = '<h2 class="starth">' + esc(L.title || L.tab) + "</h2>" + (L.note ? '<p class="muted midlintro">' + esc(L.note) + "</p>" : "");
+  /* "note" is one line or a list of lines (each its own short paragraph). */
+  let h = '<h2 class="starth">' + esc(L.title || L.tab) + "</h2>" + [].concat(L.note || []).map((x) => '<p class="muted midlintro">' + esc(x) + "</p>").join("");
   if ((L.top || []).length) h += '<section class="panel midtoplinks">' + midLinkList(L.top) + "</section>";
   if ((L.items || []).length) h += '<section class="panel midlinks">' + midLinkList(L.items) + "</section>";
   (L.groups || []).forEach((g) => {
